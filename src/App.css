@@ -122,6 +122,16 @@ body {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: inline-block;
   position: relative;
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.nav-links a:focus,
+.nav-links a:active {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 .navbar-scrolled .nav-links a {
@@ -326,7 +336,7 @@ body {
 
 /* MANUAL HEADACHES SECTION */
 .manual-headaches-section {
-  padding: 100px 20px;
+  padding: 60px 20px !important;
   background: #ffffff;
   text-align: center;
   overflow: hidden;
@@ -478,7 +488,7 @@ body {
 
 .pricing-section {
   text-align: center;
-  padding: 100px 20px;
+  padding: 60px 20px !important;
   background: #ffffff;
 }
 
@@ -2527,8 +2537,7 @@ body {
 
   .navbar,
   .hero-container,
-  .footer-content,
-  .comparison-wrapper {
+  .footer-content {
     padding-left: 40px;
     padding-right: 40px;
   }
@@ -2655,18 +2664,6 @@ body {
     max-width: 450px;
     margin-left: auto;
     margin-right: auto;
-  }
-
-  .comparison-wrapper {
-    overflow-x: auto;
-    padding-bottom: 20px;
-    margin: 0 -20px;
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
-  .comparison-table {
-    min-width: 800px;
   }
 
   .pricing-carousel-container {
@@ -2818,6 +2815,7 @@ body {
   }
 }
 
+
 @media (max-width: 480px) {
   .hero-main-title {
     font-size: 34px;
@@ -2852,4 +2850,111 @@ body {
     padding: 15px 20px;
     border-radius: 20px;
   }
+}
+
+@media (max-width: 1024px) {
+  .comparison-section {
+    padding: 40px 0 !important;
+    overflow: hidden !important;
+  }
+
+  .comparison-table-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  .comparison-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    max-height: 500px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(37, 99, 235, 0.3) transparent;
+  }
+
+  .comparison-wrapper::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+  }
+
+  .comparison-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(37, 99, 235, 0.3) !important;
+    border-radius: 10px !important;
+  }
+
+  .comparison-wrapper::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+
+  .comparison-table {
+    display: block !important;
+    width: max-content !important;
+    min-width: 100% !important;
+    background: white;
+    border-radius: 0 !important;
+  }
+
+  .comp-head-row,
+  .comp-row,
+  .comp-category-row {
+    display: grid !important;
+    grid-template-columns: minmax(160px, 1.8fr) repeat(3, minmax(120px, 1fr)) !important;
+    width: max-content !important;
+    min-width: 100% !important;
+    margin: 0 !important;
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .comp-feature-label {
+    position: static !important;
+    left: auto !important;
+    min-width: auto !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    padding: 12px 10px !important;
+    font-size: 11px !important;
+    text-align: left !important;
+  }
+
+  .comp-cell,
+  .comp-feature-label,
+  .comp-category-row span {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .comp-cell:last-child,
+  .comp-cell-gold {
+    border-right: none !important;
+  }
+
+  /* Kill sticky/fixed leftovers */
+  .comp-feature-label,
+  .comp-head-row>*,
+  .comp-row>*,
+  .comp-category-row>* {
+    position: relative !important;
+    transform: none !important;
+  }
+
+  /* Universal box model safety */
+  .comparison-wrapper *,
+  .comparison-table * {
+
+
+    box-sizing: border-box !important;
+  }
+
 }
