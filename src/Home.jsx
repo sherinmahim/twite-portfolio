@@ -470,7 +470,7 @@ function Home() {
                                     { title: "Data Security & Reliability", desc: "Secure cloud architecture. Automated backups + recovery.", icon: "🔐" },
                                     { title: "Easy Migration Support", desc: "Free / assisted data migration from existing systems. Zero data loss transition.", icon: "🔄" },
                                     { title: "Dedicated Support Team", desc: "WhatsApp / Call support. Fast issue resolution (no long ticket delays).", icon: "🧑‍🏫" },
-                                    { title: "Scalable for Growth", desc: "Start small → upgrade anytime. Supports single school/Colleges to multi-campus chains.", icon: "📈" },
+                                    { title: "Scalable for Growth", desc: "Start small → upgrade anytime. Supports single schools/Colleges to multi-campus chains.", icon: "📈" },
                                     { title: "Fast Implementation", desc: "Once Developed, Go-live in 3–7 days. Minimal setup, quick onboarding.", icon: "⚡" },
                                     { title: "Universal Compatibility", desc: "Supports all boards + schools & colleges. One ERP for entire institution ecosystem.", icon: "🎓" },
                                     { title: "Client Retention Advantage", desc: "10% loyalty discount from 2nd year. Long-term cost savings.", icon: "🎁" }
