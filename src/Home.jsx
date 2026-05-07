@@ -2,22 +2,21 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { hover, animate } from 'motion';
 import './App.css';
-const twiteLogo = "/schola.png";
 
 const pricingCardsData = [
     {
         id: 0,
         title: "Bronze",
         price: "₹20",
-        goal: "Digitization + Trust + Parent Visibility",
+        goal: "Build a strong HR base with essential tools to manage employees efficiently.",
         features: [
-            "✔ Student Management",
-            "✔ Board Compatibility",
-            "✔ Parent Module",
-            "✔ Staff Management",
-            "✔ Manual Attendance",
-            "✔ Fees Management",
-            "✔ Basic Reports"
+            "✔ Onboarding & Offboarding",
+            "✔ Employee Database Management",
+            "✔ Document Management",
+            "✔ Time-Off Management",
+            "✔ Basic Attendance Management",
+            "✔ HR Reports",
+            "✔ Employee Self-Service Porta"
         ],
         content: [
             {
@@ -95,14 +94,16 @@ const pricingCardsData = [
         id: 1,
         title: "Silver",
         price: "₹35",
-        goal: "Automation + Engagement",
+        goal: "Scale HR operations with hiring, payroll, and performance systems.",
         features: [
             "✔ All Bronze Features +",
-            "✔ Document Uploads",
-            "✔ Online Fee Payment",
-            "✔ Exam Scheduling",
-            "✔ Report Card Generation",
-            "✔ Bulk Notifications"
+            "✔ Recruitment & Applicant Tracking System (ATS",
+            "✔ Performance Management",
+            "✔ Roster Management",
+            "✔ Expense Management",
+            "✔ Core HR Compensation Management",
+            "✔ Basic Payroll Management",
+            "✔ HR Help Desk"
         ],
         content: [
             {
@@ -179,14 +180,14 @@ const pricingCardsData = [
         id: 2,
         title: "Gold",
         price: "₹50",
-        goal: "Smart Automation + Complete Digital Ecosystem",
+        goal: "Transform HR into a data-driven, AI-powered function.",
         features: [
             "✔ All Silver Features +",
-            "✔ AI-Based Attendance",
-            "✔ WhatsApp Integration",
-            "✔ Transport & GPS",
-            "✔ Library & Hostel",
-            "✔ Multi-Campus Control"
+            "✔ AI Bot",
+            "✔ Advanced Payroll Management",
+            "✔ AI Attendance with Geo-Fencing",
+            "✔ Security & Compliance",
+            "✔ Advanced HR Analytics"
         ],
         content: [
             {
@@ -415,7 +416,7 @@ function Home() {
             {/* NAVIGATIONBAR */}
             <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : ''} ${!isVisible ? 'navbar-hidden' : ''}`}>
                 <div className="logo" style={{ width: isScrolled ? '180px' : '220px', transition: 'width 0.4s ease' }}>
-                    <img src={twiteLogo} alt="Twite Logo" />
+                    <img src="/hrms_logo.png" alt="HRMS Logo" />
                 </div>
 
                 <div className="nav-links">
@@ -450,30 +451,31 @@ function Home() {
                 <div className="hero-container">
                     <div className="hero-flex">
                         <div className="hero-content">
-                            <div className="hero-badge">ALL-IN-ONE EDUCATION ERP</div>
+                            <div className="hero-badge">ALL-IN-ONE AI HRMS</div>
                             <h1 className="hero-main-title">
-                                Empowering <span className="highlight-blue">Institutions.</span><br />
-                                Enriching <span className="highlight-blue">Education.</span>
+                                Smarter <span className="highlight-blue">HR</span><br />
+                                Starts <span className="highlight-blue">Here.</span>
                             </h1>
 
                             <p className="hero-description">
-                                TwiteSchola is a smarter way to manage your institution. Simplify operations, engage stakeholders, and drive better outcomes.
+                                Manage your entire workforce — from hiring to payroll — in one intelligent platform.<br />
+                                No complexity. No hidden costs. Just results.
                             </p>
 
                             <div className="hero-feature-grid" id="features">
                                 {[
-                                    { title: "Cost Advantage", desc: "Transparent pricing — no hidden charges / add-ons. Lower Total Cost of Ownership (TCO) compared to competitors.", icon: "💰" },
-                                    { title: "Zero Complexity Approach", desc: "No feature overload — only what schools/Colleges actually use. Reduces training time & confusion.", icon: "🎯" },
-                                    { title: "AI-Driven & Automation First", desc: "AI attendance, smart insights, predictive alerts. Saves admin time by 30–50%.", icon: "🤖" },
-                                    { title: "White-Labeled Platform (All Plans)", desc: "Schools/Colleges own branding (App, Portal, Reports). Builds institutional credibility.", icon: "🏷️" },
-                                    { title: "Strong Parent Engagement", desc: "Real-time updates (attendance, fees, communication). Improves parent satisfaction & retention.", icon: "👨‍👩‍👧" },
-                                    { title: "Data Security & Reliability", desc: "Secure cloud architecture. Automated backups + recovery.", icon: "🔐" },
-                                    { title: "Easy Migration Support", desc: "Free / assisted data migration from existing systems. Zero data loss transition.", icon: "🔄" },
-                                    { title: "Dedicated Support Team", desc: "WhatsApp / Call support. Fast issue resolution (no long ticket delays).", icon: "🧑‍🏫" },
-                                    { title: "Scalable for Growth", desc: "Start small → upgrade anytime. Supports single schools/Colleges to multi-campus chains.", icon: "📈" },
-                                    { title: "Fast Implementation", desc: "Once Developed, Go-live in 3–7 days. Minimal setup, quick onboarding.", icon: "⚡" },
-                                    { title: "Universal Compatibility", desc: "Supports all boards + schools & colleges. One ERP for entire institution ecosystem.", icon: "🎓" },
-                                    { title: "Client Retention Advantage", desc: "10% loyalty discount from 2nd year. Long-term cost savings.", icon: "🎁" }
+                                    { title: "Cost Efficient", desc: "Maximize your ROI with a solution that eliminates overhead. Save on infrastructure and maintenance while getting enterprise-grade HR power.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg> },
+                                    { title: "Ease of Use", desc: "No manuals required. A clean, intuitive design ensures high adoption rates across your organization, from tech-savvy teams to field workers.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="13.5" cy="6.5" r=".5" /><circle cx="17.5" cy="10.5" r=".5" /><circle cx="8.5" cy="7.5" r=".5" /><circle cx="6.5" cy="12.5" r=".5" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></svg> },
+                                    { title: "White Label", desc: "Make it yours. Customize the portal with your brand's colors and logo to create a cohesive internal culture and professional experience.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> },
+                                    { title: "Core HR", desc: "The bedrock of your HR operations. Manage employee data, digital documents, and organizational structures in one secure, centralized hub.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> },
+                                    { title: "Attendance & Leave", desc: "Precision tracking with geofencing and biometric integration. Automate leave requests and approval workflows flawlessly.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg> },
+                                    { title: "AI That Actually Works", desc: "Leverage smart automation for turnover prediction and sentiment analysis. Spend less time on data and more time on people.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg> },
+                                    { title: "All-in-One Platform", desc: "Eliminate tool sprawl. Seamlessly integrate recruitment, payroll, performance, and training into a single, unified HR ecosystem.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> },
+                                    { title: "Go Live in Days", desc: "Why wait months? Our streamlined implementation process and dedicated migration support ensure you're up and running in record time.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> },
+                                    { title: "Transparent Pricing", desc: "Straightforward plans that grow with you. No complex contracts or per-feature add-ons—just simple, honest value for your business.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> },
+                                    { title: "Powerful Insights", desc: "Transform raw data into strategy. Access visual dashboards and one-click reports to track KPIs and employee health effortlessly.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> },
+                                    { title: "Competitive Edge", desc: "More modern than greytHR.\nMore affordable than Keka.\nSimpler than Darwinbox.\nMore complete than Zoho People.\nThe perfect balance of power, simplicity, and cost.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> },
+                                    { title: "Performance Management", desc: "Drive growth through alignment. Track OKRs, manage continuous feedback, and conduct reviews that actually improve results.", icon: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> }
                                 ].map((feat, index) => (
                                     <motion.div
                                         key={index}
@@ -552,7 +554,7 @@ function Home() {
                                 </div>
                                 <div className="btn-content">
                                     <strong>Click for a Video</strong>
-                                    <span>Watch how TwiteSchola works</span>
+                                    <span>Watch how Twite HRMS works</span>
                                 </div>
                                 <div className="btn-arrow">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
@@ -566,7 +568,8 @@ function Home() {
             {/* STILL MANAGING MANUALLY SECTION */}
             <section className="manual-headaches-section" id="video">
                 <div className="section-header">
-                    <h2>See Twite ERP in Action</h2>
+                    <h2>AI-Powered HRMS Built for Growing Businesses.
+                    </h2>
                     <p>Discover how one powerful platform simplifies school and College management from admissions to analytics.</p>
                 </div>
 
@@ -578,7 +581,7 @@ function Home() {
                         controls
                         preload="metadata"
                     >
-                        <source src="/Twite%20schola%203.mp4" type="video/mp4" />
+                        <source src="/twite_hrms_video.mp4" type="video/mp4" />
                         Your browser does not support the video tag.
                     </video>
                 </div>
@@ -595,7 +598,7 @@ function Home() {
 
                 <div
                     className="pricing-carousel-container"
-                    style={{ position: 'relative', height: '600px', display: 'flex', justifyContent: 'center', alignItems: 'center', perspective: '1200px', overflow: 'hidden', width: '100%', maxWidth: '1000px', margin: '0 auto' }}
+                    style={{ position: 'relative', height: '620px', display: 'flex', justifyContent: 'center', alignItems: 'center', perspective: '1200px', overflow: 'hidden', width: '100%', maxWidth: '1000px', margin: '0 auto' }}
                     onMouseEnter={() => setIsInteracting(true)}
                     onMouseLeave={() => setIsInteracting(false)}
                     onTouchStart={() => setIsInteracting(true)}
@@ -608,9 +611,9 @@ function Home() {
                             else if (index === (activeIndex - 1 + 3) % 3) position = "left";
 
                             const variants = {
-                                center: { x: "0%", scale: 1, rotateY: 0, zIndex: 10, opacity: 1 },
-                                left: { x: "-55%", scale: 0.85, rotateY: 25, zIndex: 5, opacity: 0.6 },
-                                right: { x: "55%", scale: 0.85, rotateY: -25, zIndex: 5, opacity: 0.6 }
+                                center: { x: "0%", scale: 0.95, rotateY: 0, zIndex: 10, opacity: 1 },
+                                left: { x: "-48%", scale: 0.75, rotateY: 20, zIndex: 5, opacity: 0.6 },
+                                right: { x: "48%", scale: 0.75, rotateY: -20, zIndex: 5, opacity: 0.6 }
                             };
 
                             return (
@@ -652,11 +655,11 @@ function Home() {
                                         )}
                                         {card.title} Plan
                                     </h3>
-                                    <h1>{isSuburban ? card.price : card.title === 'Bronze' ? '₹40' : card.title === 'Silver' ? '₹65' : '₹80'}<span style={{ fontWeight: '900' }}><strong><b>/User/Month</b></strong></span></h1>
+                                    <h1>{isSuburban ? card.price : card.title === 'Bronze' ? '₹40' : card.title === 'Silver' ? '₹65' : '₹80'}<span style={{ fontWeight: '900' }}><strong><b>/Employee/Month</b></strong></span></h1>
                                     <b><p className="pricing-card-goal" style={{
-                                        fontSize: '0.85rem',
+                                        fontSize: '0.75rem',
                                         color: card.title === 'Bronze' ? '#9c4221' : card.title === 'Silver' ? '#475569' : '#b45309',
-                                        marginBottom: '15px',
+                                        marginBottom: '10px',
                                         backgroundColor: card.title === 'Bronze' ? '#fffcf0' : card.title === 'Silver' ? '#f8fafc' : '#fffdf2',
                                         padding: '5px 12px',
                                         borderRadius: '20px',
@@ -735,11 +738,7 @@ function Home() {
                     <div className="comparison-table">
                         <div className="comp-head-row">
                             <div className="comp-feature-label comp-logo-cell">
-                                <img
-                                    src={twiteLogo}
-                                    alt="Twite Logo"
-                                    className="comp-logo-img"
-                                />
+                                <span className="comp-features-text">FEATURES</span>
                             </div>
                             <div className="comp-tier comp-bronze">
                                 <span className="comp-tier-icon">🥉</span>
@@ -846,8 +845,8 @@ function Home() {
 
             <section className="cta-section">
                 <div className="cta-overlay">
-                    <h2>Ready to Digitize Your School/College?</h2>
-                    <p>Join hundreds of schools/colleges simplifying their operations with Twite ERP.</p>
+                    <h2>Ready to Transform Your HR?</h2>
+                    <p>Join growing companies using Twite HRMS to simplify operations and scale faster.</p>
 
                     <div className="cta-btns">
                         <a href="https://twite.ai/" target="_blank" rel="noopener noreferrer" className="cta-btn">Book a Demo</a>
