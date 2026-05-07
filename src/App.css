@@ -790,13 +790,13 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  background-image: url('/hrms_bg5.png');
+  background-image: url('/hrms_logo7.png');
   background-size: cover;
   background-position: center right;
   background-attachment: fixed;
   position: relative;
   overflow: hidden;
-  padding-top: 100px;
+  padding-top: 220px;
 }
 
 .hero-container {
@@ -1137,7 +1137,7 @@ body {
   border: 1px solid #eef2f6;
   max-width: 1350px;
   width: 100%;
-  margin: 40px auto 0;
+  margin: -40px auto 0;
   position: relative;
   z-index: 50;
   display: flex;
@@ -3181,7 +3181,7 @@ body {
   .comp-row,
   .comp-category-row {
     display: grid !important;
-    grid-template-columns: minmax(160px, 1.8fr) repeat(3, minmax(120px, 1fr)) !important;
+    grid-template-columns: minmax(110px, 1.2fr) repeat(3, minmax(100px, 1fr)) !important;
     width: max-content !important;
     min-width: 100% !important;
     margin: 0 !important;
@@ -3190,14 +3190,17 @@ body {
   }
 
   .comp-feature-label {
-    position: static !important;
-    left: auto !important;
-    min-width: auto !important;
+    position: sticky !important;
+    left: 0 !important;
+    background: white !important;
+    z-index: 10 !important;
+    min-width: 110px !important;
     white-space: normal !important;
     word-break: break-word !important;
-    padding: 12px 10px !important;
-    font-size: 11px !important;
+    padding: 10px 8px !important;
+    font-size: 10px !important;
     text-align: left !important;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05) !important;
   }
 
   .comp-cell,
@@ -3214,11 +3217,9 @@ body {
   }
 
   /* Kill sticky/fixed leftovers */
-  .comp-feature-label,
   .comp-head-row>*,
   .comp-row>*,
   .comp-category-row>* {
-    position: relative !important;
     transform: none !important;
   }
 
@@ -3275,14 +3276,14 @@ body {
   }
 
   .logo img {
-    height: 160px !important;
-    top: -30px !important;
-    left: -15px !important;
+    height: 190px !important;
+    top: -40px !important;
+    left: -20px !important;
   }
 
   .navbar-scrolled .logo img {
-    height: 130px !important;
-    top: -25px !important;
+    height: 150px !important;
+    top: -35px !important;
   }
 }
 
@@ -3392,6 +3393,7 @@ body {
   .addon-offer-box {
     min-width: 100%;
   }
+
   .pricing-addons-wrapper {
     margin-top: 20px;
   }

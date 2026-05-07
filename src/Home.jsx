@@ -21,26 +21,66 @@ const pricingCardsData = [
         ],
         content: [
             {
-                title: "📚 Core HR",
+                title: "👤 Onboarding & Offboarding",
                 items: [
-                    "Employee Database",
-                    "Onboarding/Offboarding",
-                    "Document Management"
+                    "New Employee Registration",
+                    "Digital Joining Process",
+                    "Resignation & Exit Tracking",
+                    "Final Settlement Workflow"
                 ]
             },
             {
-                title: "🗓️ Attendance",
+                title: "📁 Employee Database Management",
                 items: [
-                    "Manual Attendance",
-                    "Leave Management",
-                    "Daily Reports"
+                    "Centralized Employee Records",
+                    "Department & Role Mapping",
+                    "Employee ID Generation",
+                    "Personal & Professional Details"
                 ]
             },
             {
-                title: "📊 Self-Service",
+                title: "📄 Document Management",
                 items: [
-                    "Employee Portal",
-                    "Basic HR Reports"
+                    "Secure Document Storage",
+                    "ID & Certificate Uploads",
+                    "Offer Letter Access",
+                    "Document Expiry Alerts"
+                ]
+            },
+            {
+                title: "🕒 Time-Off Management",
+                items: [
+                    "Leave Policy Setup",
+                    "Leave Requests & Approvals",
+                    "Holiday Calendar Management",
+                    "Leave Balance Tracking"
+                ]
+            },
+            {
+                title: "⏱️ Basic Attendance Management",
+                items: [
+                    "Daily Attendance Tracking",
+                    "Clock-In / Clock-Out Records",
+                    "Shift Scheduling",
+                    "Attendance Reports"
+                ]
+            },
+            {
+                title: "📈 HR Reports",
+                items: [
+                    "Employee Headcount Reports",
+                    "Attendance Summary",
+                    "Leave Reports",
+                    "Attrition Analysis"
+                ]
+            },
+            {
+                title: "💻 Employee Self-Service Portal",
+                items: [
+                    "Employee Login Access",
+                    "Profile Updates",
+                    "Leave Applications",
+                    "Payslip & Document Access"
                 ]
             }
         ],
@@ -64,26 +104,66 @@ const pricingCardsData = [
         ],
         content: [
             {
-                title: "📚 Talent Management",
+                title: "🎯 Recruitment & Applicant Tracking System (ATS)",
                 items: [
-                    "Recruitment & ATS",
-                    "Performance Reviews",
-                    "Roster Planning"
+                    "Job Posting & Vacancy Management",
+                    "Candidate Application Tracking",
+                    "Interview Scheduling",
+                    "Hiring Pipeline Monitoring"
                 ]
             },
             {
-                title: "💰 Finance & Expenses",
+                title: "📊 Performance Management",
                 items: [
-                    "Basic Payroll Processing",
-                    "Expense Claim Management",
-                    "Compensation Planning"
+                    "Goal Setting & KPI Tracking",
+                    "Employee Performance Reviews",
+                    "Appraisal Management",
+                    "Feedback & Evaluation Reports"
                 ]
             },
             {
-                title: "🏢 Support",
+                title: "📅 Roster Management",
                 items: [
-                    "HR Help Desk",
-                    "Advanced Analytics Dashboard"
+                    "Shift Planning & Scheduling",
+                    "Employee Shift Allocation",
+                    "Weekly / Monthly Rosters",
+                    "Shift Change Management"
+                ]
+            },
+            {
+                title: "💳 Expense Management",
+                items: [
+                    "Expense Claim Submission",
+                    "Reimbursement Tracking",
+                    "Approval Workflow",
+                    "Expense Reports"
+                ]
+            },
+            {
+                title: "💼 Core HR Compensation Management",
+                items: [
+                    "Salary Structure Setup",
+                    "Bonus & Incentive Tracking",
+                    "Compensation Planning",
+                    "CTC Management"
+                ]
+            },
+            {
+                title: "💵 Basic Payroll Management",
+                items: [
+                    "Salary Processing",
+                    "Payslip Generation",
+                    "Tax & Deduction Tracking",
+                    "Payroll Reports"
+                ]
+            },
+            {
+                title: "🛠️ HR Help Desk",
+                items: [
+                    "Employee Query Management",
+                    "Ticket Raising System",
+                    "HR Support Tracking",
+                    "Issue Resolution Dashboard"
                 ]
             }
         ],
@@ -105,27 +185,48 @@ const pricingCardsData = [
         ],
         content: [
             {
-                title: "🤖 AI & Intelligence",
+                title: "🤖 AI Bot",
                 items: [
-                    "AI Bot Support",
-                    "Predictive Analytics",
-                    "Sentiment Analysis"
+                    "24/7 Employee Query Assistance",
+                    "Instant HR Policy Support",
+                    "Automated Task Guidance",
+                    "Smart Workflow Assistance"
                 ]
             },
             {
-                title: "🔐 Advanced Compliance",
+                title: "💸 Advanced Payroll Management",
                 items: [
-                    "Full Security Compliance",
-                    "Advanced Audit Logs",
-                    "Multi-factor Authentication"
+                    "Automated Salary Processing",
+                    "Tax & Compliance Automation",
+                    "Multi-Component Salary Management",
+                    "Advanced Payroll Reports"
                 ]
             },
             {
-                title: "📊 Enterprise Features",
+                title: "📍 AI Attendance with Geo-Fencing",
                 items: [
-                    "Advanced Payroll & Tax",
-                    "Global Workforce Support",
-                    "API Integrations"
+                    "Location-Based Attendance Tracking",
+                    "Geo-Fenced Clock-In / Clock-Out",
+                    "Remote Workforce Monitoring",
+                    "AI-Powered Attendance Accuracy"
+                ]
+            },
+            {
+                title: "🔒 Security & Compliance",
+                items: [
+                    "Role-Based Access Control",
+                    "Data Encryption & Protection",
+                    "Compliance Monitoring",
+                    "Audit Trails & Reporting"
+                ]
+            },
+            {
+                title: "📡 Advanced HR Analytics",
+                items: [
+                    "Predictive Workforce Insights",
+                    "Advanced Performance Metrics",
+                    "Attrition & Retention Analysis",
+                    "Custom Executive Dashboards"
                 ]
             }
         ],
@@ -511,7 +612,7 @@ function Home() {
                         <div className="addon-offer-content">
                             <div className="addon-offer-main">
                                 <h4>AI Pack</h4>
-                                <div className="price-tag">₹15<span>/emp/mo</span></div>
+                                <div className="price-tag">₹15<span>/Emp/Mo</span></div>
                             </div>
                             <ul className="addon-offer-details">
                                 <li>AI Attendance with Geo-fencing</li>
@@ -525,7 +626,7 @@ function Home() {
                         <div className="addon-offer-content">
                             <div className="addon-offer-main">
                                 <h4>Compliance & Payroll Pro</h4>
-                                <div className="price-tag">₹20<span>/emp/mo</span></div>
+                                <div className="price-tag">₹20<span>/Emp/Mo</span></div>
                             </div>
                             <ul className="addon-offer-details">
                                 <li>PF, ESI & TDS automation</li>
@@ -539,7 +640,7 @@ function Home() {
                         <div className="addon-offer-content">
                             <div className="addon-offer-main">
                                 <h4>Advanced Analytics</h4>
-                                <div className="price-tag">₹15<span>/emp/mo</span></div>
+                                <div className="price-tag">₹15<span>/Emp/Mo</span></div>
                             </div>
                             <ul className="addon-offer-details">
                                 <li>Attrition & Turnover insights</li>
@@ -878,9 +979,9 @@ function Home() {
                                 </h2>
 
                                 <span>
-                                    {selectedPlan?.title === "Bronze" && "(Basic – Starter for All Schools/Colleges)"}
-                                    {selectedPlan?.title === "Silver" && "(Standard – Growing Schools/Colleges)"}
-                                    {selectedPlan?.title === "Gold" && "(Advanced – Premium Schools / Chains)"}
+                                    {selectedPlan?.title === "Bronze" && "(Basic – Starter for All Growing Businesses)"}
+                                    {selectedPlan?.title === "Silver" && "(Standard – Scaling Enterprises & Teams)"}
+                                    {selectedPlan?.title === "Gold" && "(Advanced – Premium AI-Powered Enterprise Solution)"}
                                 </span>
                             </div>
 
