@@ -412,8 +412,8 @@ function Home() {
                         <div className="hero-content">
                             <div className="hero-badge">ALL-IN-ONE AI HRMS</div>
                             <h1 className="hero-main-title">
-                                Smarter <span className="highlight-blue">HR</span><br />
-                                Starts <span className="highlight-blue">Here.</span>
+                                Smarter <span className="highlight-accent">HR</span><br />
+                                Starts <span className="highlight-accent">Here.</span>
                             </h1>
 
                             <p className="hero-description">
@@ -429,7 +429,7 @@ function Home() {
                     <div className="hero-stats-capsule">
                         <div className="stats-left-text">
                             <h3>A Perfect Fit for Every Enterprise</h3>
-                            <p>From small startups to the largest global corporations.</p>
+                            <p>From small startups to the largest global corporates.</p>
                         </div>
 
                         <div className="stats-grid">
@@ -438,7 +438,7 @@ function Home() {
                                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2" /><line x1="9" y1="22" x2="9" y2="22" /><line x1="15" y1="22" x2="15" y2="22" /><line x1="8" y1="6" x2="8" y2="6" /><line x1="12" y1="6" x2="12" y2="6" /><line x1="16" y1="6" x2="16" y2="6" /><line x1="8" y1="10" x2="8" y2="10" /><line x1="12" y1="10" x2="12" y2="10" /><line x1="16" y1="10" x2="16" y2="10" /><line x1="8" y1="14" x2="8" y2="14" /><line x1="12" y1="14" x2="12" y2="14" /><line x1="16" y1="14" x2="16" y2="14" /><line x1="8" y1="18" x2="8" y2="18" /><line x1="12" y1="18" x2="12" y2="18" /><line x1="16" y1="18" x2="16" y2="18" /></svg>
                                 </div>
                                 <div className="stat-card-text">
-                                    <span className="stat-num">500+</span>
+                                    <span className="stat-num">100+</span>
                                     <span className="stat-label">Enterprises <br />Trust Us</span>
                                 </div>
                             </div>
@@ -448,7 +448,7 @@ function Home() {
                                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="8.5" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M18 7a4 4 0 1 0 0 8" /></svg>
                                 </div>
                                 <div className="stat-card-text">
-                                    <span className="stat-num">100K+</span>
+                                    <span className="stat-num">50K+</span>
                                     <span className="stat-label">Employees <br />Managed</span>
                                 </div>
                             </div>
@@ -458,7 +458,7 @@ function Home() {
                                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" /><path d="m9 12 2 2 4-4" /></svg>
                                 </div>
                                 <div className="stat-card-text">
-                                    <span className="stat-num">10K+</span>
+                                    <span className="stat-num">5K+</span>
                                     <span className="stat-label">Payrolls <br />Processed</span>
                                 </div>
                             </div>
@@ -508,10 +508,11 @@ function Home() {
                     >
                         {[
                             {
-                                title: "AI That Actually Works",
-                                desc: "Twite brings real intelligence into HR: AI Attendance with Geo-fencing, Chatbots, and Smart Workforce Insights.",
-                                icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                                title: "Ease of Use",
+                                desc: "Zero learning curve. An intuitive interface designed for maximum productivity and effortless HR management.",
+                                icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
                             },
+
                             {
                                 title: "All-in-One Platform",
                                 desc: "No more juggling systems. Core HR, Payroll, Recruitment, and Analytics — all connected. Everything simple.",
@@ -523,9 +524,19 @@ function Home() {
                                 icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                             },
                             {
-                                title: "Affordable Pricing",
-                                desc: "No confusing plans or hidden add-ons. Simple per-employee pricing that scales as your team grows.",
+                                title: "Cost Effective",
+                                desc: "Enterprise-grade power at a fraction of the cost. Pay only for what you need, with no hidden implementation fees.",
                                 icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            },
+                            {
+                                title: "White Label",
+                                desc: "Your brand, your identity. Complete custom domain and logo integration for a fully white-labeled experience.",
+                                icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                            },
+                            {
+                                title: "AI - Attendance",
+                                desc: "Twite brings real intelligence into HR: AI Attendance with Geo-fencing, Chatbots, and Smart Workforce Insights.",
+                                icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
                             },
                             {
                                 title: "Powerful Insights",
@@ -543,10 +554,11 @@ function Home() {
                                 icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                             },
                             // Duplicate for seamless infinite scroll
+
                             {
-                                title: "AI That Actually Works",
-                                desc: "Twite brings real intelligence into HR: AI Attendance with Geo-fencing, Chatbots, and Smart Workforce Insights.",
-                                icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                                title: "Ease of Use",
+                                desc: "Zero learning curve. An intuitive interface designed for maximum productivity and effortless HR management.",
+                                icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
                             },
                         ].map((feat, index) => (
                             <div key={index} className="grid-feat-card">
@@ -602,52 +614,6 @@ function Home() {
                         <div className="offer-pill"><span>🎁</span> FREE Implementation (₹0 cost)</div>
                         <div className="offer-pill"><span>🎓</span> FREE Training & Onboarding</div>
                         <div className="offer-pill"><span>💎</span> Up to 20% Renewal Discount</div>
-                    </div>
-                </div>
-
-                {/* INTEGRATED ADD-ONS STRIP */}
-                <div className="pricing-addons-wrapper">
-                    <div className="addon-offer-box flagship">
-                        <div className="addon-offer-badge">FLAGSHIP ADD-ON</div>
-                        <div className="addon-offer-content">
-                            <div className="addon-offer-main">
-                                <h4>AI Pack</h4>
-                                <div className="price-tag">₹15<span>/Emp/Mo</span></div>
-                            </div>
-                            <ul className="addon-offer-details">
-                                <li>AI Attendance with Geo-fencing</li>
-                                <li>Smart anomaly & proxy detection</li>
-                                <li>Auto alerts & AI-driven insights</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div className="addon-offer-box">
-                        <div className="addon-offer-content">
-                            <div className="addon-offer-main">
-                                <h4>Compliance & Payroll Pro</h4>
-                                <div className="price-tag">₹20<span>/Emp/Mo</span></div>
-                            </div>
-                            <ul className="addon-offer-details">
-                                <li>PF, ESI & TDS automation</li>
-                                <li>Statutory filings & Form 16</li>
-                                <li>Audit-ready compliance reports</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div className="addon-offer-box">
-                        <div className="addon-offer-content">
-                            <div className="addon-offer-main">
-                                <h4>Advanced Analytics</h4>
-                                <div className="price-tag">₹15<span>/Emp/Mo</span></div>
-                            </div>
-                            <ul className="addon-offer-details">
-                                <li>Attrition & Turnover insights</li>
-                                <li>Hiring funnel & pipeline data</li>
-                                <li>Department performance trends</li>
-                            </ul>
-                        </div>
                     </div>
                 </div>
 
@@ -759,17 +725,55 @@ function Home() {
                         })}
                     </AnimatePresence>
                 </div>
-            </section>
 
-            {/* PRICING MARQUEE ANNOUNCEMENT */}
-            <div className="pricing-marquee">
-                <div className="marquee-content">
-                    <span>🚀 Start with Twite HRMS at ₹45, and scale with powerful add-ons like AI, Payroll, and Analytics as you grow. &nbsp;&nbsp;&nbsp;&nbsp;</span>
-                    <span>🚀 Start with Twite HRMS at ₹45, and scale with powerful add-ons like AI, Payroll, and Analytics as you grow. &nbsp;&nbsp;&nbsp;&nbsp;</span>
-                    <span>🚀 Start with Twite HRMS at ₹45, and scale with powerful add-ons like AI, Payroll, and Analytics as you grow. &nbsp;&nbsp;&nbsp;&nbsp;</span>
-                    <span>🚀 Start with Twite HRMS at ₹45, and scale with powerful add-ons like AI, Payroll, and Analytics as you grow. &nbsp;&nbsp;&nbsp;&nbsp;</span>
+                {/* INTEGRATED ADD-ONS STRIP */}
+                <div className="pricing-addons-wrapper">
+                    <div className="addon-offer-box flagship">
+                        <div className="addon-offer-badge">FLAGSHIP ADD-ON</div>
+                        <div className="addon-offer-content">
+                            <div className="addon-offer-main">
+                                <h4>AI Pack</h4>
+                                <div className="price-tag">₹15<span>/Emp/Mo</span></div>
+                            </div>
+                            <ul className="addon-offer-details">
+                                <li>AI Attendance with Geo-fencing</li>
+                                <li>Smart anomaly & proxy detection</li>
+                                <li>Auto alerts & AI-driven insights</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div className="addon-offer-box flagship">
+                        <div className="addon-offer-badge">FLAGSHIP ADD-ON</div>
+                        <div className="addon-offer-content">
+                            <div className="addon-offer-main">
+                                <h4>Compliance & Payroll Pro</h4>
+                                <div className="price-tag">₹20<span>/Emp/Mo</span></div>
+                            </div>
+                            <ul className="addon-offer-details">
+                                <li>PF, ESI & TDS automation</li>
+                                <li>Statutory filings & Form 16</li>
+                                <li>Audit-ready compliance reports</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div className="addon-offer-box flagship">
+                        <div className="addon-offer-badge">FLAGSHIP ADD-ON</div>
+                        <div className="addon-offer-content">
+                            <div className="addon-offer-main">
+                                <h4>Advanced Analytics</h4>
+                                <div className="price-tag">₹15<span>/Emp/Mo</span></div>
+                            </div>
+                            <ul className="addon-offer-details">
+                                <li>Attrition & Turnover insights</li>
+                                <li>Hiring funnel & pipeline data</li>
+                                <li>Department performance trends</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </section>
 
             {/* FEATURE COMPARISON TABLE */}
             <section className="comparison-section" id="comparison">
