@@ -3300,7 +3300,7 @@ body {
   }
 
   .pricing-card h1 {
-    font-size: 20px !important;
+    font-size: 24px !important;
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: baseline !important;
@@ -3322,12 +3322,12 @@ body {
   }
 
   .pricing-card-goal {
-    font-size: 0.6rem !important;
+    font-size: 0.85rem !important;
     padding: 3px 8px !important;
   }
 
   .pricing-card li {
-    font-size: 11px !important;
+    font-size: 15px !important;
     margin-bottom: 2px !important;
   }
 

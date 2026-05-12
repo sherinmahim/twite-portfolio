@@ -178,10 +178,14 @@ const pricingCardsData = [
         features: [
             "✔ All Silver Features +",
             "✔ AI Bot",
+            "✔ Advanced Core HR",
             "✔ Advanced Payroll Management",
+            "✔ Advanced HR Help desk",
             "✔ AI Attendance with Geo-Fencing",
             "✔ Security & Compliance",
+            "✔ Employee Portal (Web & Mobile)",
             "✔ Advanced HR Analytics"
+
         ],
         content: [
             {
@@ -703,7 +707,7 @@ function Home() {
                                                     color: "#0056b3"
                                                 }}
                                                 transition={{ duration: 0.2 }}
-                                                style={{ cursor: 'pointer', originX: 0, fontSize: '13px' }}
+                                                style={{ cursor: 'pointer', originX: 0, fontSize: card.title === 'Gold' ? '13.5px' : card.title === 'Bronze' ? '14px' : '13px' }}
                                             >
                                                 {f}
                                             </motion.li>
