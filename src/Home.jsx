@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { hover, animate } from 'motion';
 import './App.css';
+import { useCurrency } from './CurrencyContext';
 
 const pricingCardsData = [
     {
@@ -243,6 +244,7 @@ const pricingCardsData = [
 
 
 function Home() {
+    const { formatPrice } = useCurrency();
     const [activeIndex, setActiveIndex] = useState(1);
     const [featIndex, setFeatIndex] = useState(0);
     const [isInteracting, setIsInteracting] = useState(false);
@@ -401,7 +403,7 @@ function Home() {
                         Manage attendance, fees, academics, and communication — all in one place.
                     </p>
                     <div className="price-info">
-                        Starts at just ₹20 <strong>per Student/Month</strong>
+                        Starts at just {formatPrice(20)} <strong>per Student/Month</strong>
                     </div>
                     <div className="hero-btns">
                         <a href="#contact" className="btn-primary">Talk to sales</a>
@@ -613,7 +615,7 @@ function Home() {
                 <div className="limited-offer-banner">
                     <div className="offer-tag">✨ LIMITED TIME OFFER</div>
                     <div className="offer-items">
-                        <div className="offer-pill"><span>🎁</span> FREE Implementation (₹0 cost)</div>
+                        <div className="offer-pill"><span>🎁</span> FREE Implementation ({formatPrice(0)} cost)</div>
                         <div className="offer-pill"><span>🎓</span> FREE Training & Onboarding</div>
                         <div className="offer-pill"><span>💎</span> Up to 20% Renewal Discount</div>
                     </div>
@@ -679,8 +681,8 @@ function Home() {
                                         {card.title} Plan
                                     </h3>
                                     <h1 style={{ whiteSpace: 'nowrap', display: 'flex', justifyContent: 'center', alignItems: 'baseline' }}>
-                                        <span style={{ fontSize: '1.5rem', textDecoration: 'line-through', color: 'black', marginRight: '8px' }}>{card.strikePrice}</span>
-                                        {card.price}
+                                        <span style={{ fontSize: '1.5rem', textDecoration: 'line-through', color: 'black', marginRight: '8px' }}>{formatPrice(card.strikePrice)}</span>
+                                        {formatPrice(card.price)}
                                         <span style={{ fontSize: '13px', fontWeight: '800', marginLeft: '4px' }}>/Employee/Month</span>
                                     </h1>
                                     <b><p className="pricing-card-goal" style={{
@@ -735,7 +737,7 @@ function Home() {
                         <div className="addon-offer-content">
                             <div className="addon-offer-main">
                                 <h4>AI Pack</h4>
-                                <div className="price-tag">₹15<span>/Emp/Mo</span></div>
+                                <div className="price-tag">{formatPrice(15)}<span>/Emp/Mo</span></div>
                             </div>
                             <ul className="addon-offer-details">
                                 <li>AI Attendance with Geo-fencing</li>
@@ -750,7 +752,7 @@ function Home() {
                         <div className="addon-offer-content">
                             <div className="addon-offer-main">
                                 <h4>Compliance & Payroll Pro</h4>
-                                <div className="price-tag">₹20<span>/Emp/Mo</span></div>
+                                <div className="price-tag">{formatPrice(20)}<span>/Emp/Mo</span></div>
                             </div>
                             <ul className="addon-offer-details">
                                 <li>PF, ESI & TDS automation</li>
@@ -765,7 +767,7 @@ function Home() {
                         <div className="addon-offer-content">
                             <div className="addon-offer-main">
                                 <h4>Advanced Analytics</h4>
-                                <div className="price-tag">₹15<span>/Emp/Mo</span></div>
+                                <div className="price-tag">{formatPrice(15)}<span>/Emp/Mo</span></div>
                             </div>
                             <ul className="addon-offer-details">
                                 <li>Attrition & Turnover insights</li>
@@ -797,8 +799,8 @@ function Home() {
                                 <span className="comp-tier-icon">🥉</span>
                                 <span className="comp-tier-name">Bronze</span>
                                 <span className="comp-tier-price">
-                                    <span style={{ textDecoration: 'line-through', fontSize: '1.1rem', color: 'black' }}>₹79</span><br />
-                                    ₹45<small style={{ fontSize: '0.75rem', color: 'black' }}>/Employee/Month</small>
+                                    <span style={{ textDecoration: 'line-through', fontSize: '1.1rem', color: 'black' }}>{formatPrice(79)}</span><br />
+                                    {formatPrice(45)}<small style={{ fontSize: '0.75rem', color: 'black' }}>/Employee/Month</small>
                                 </span>
                             </div>
                             <div className="comp-tier comp-silver popular-tier">
@@ -806,16 +808,16 @@ function Home() {
                                 <span className="comp-tier-icon">🥈</span>
                                 <span className="comp-tier-name">Silver</span>
                                 <span className="comp-tier-price">
-                                    <span style={{ textDecoration: 'line-through', fontSize: '1.1rem', color: 'black' }}>₹129</span><br />
-                                    ₹75<small style={{ fontSize: '0.75rem', color: 'black' }}>/Employee/Month</small>
+                                    <span style={{ textDecoration: 'line-through', fontSize: '1.1rem', color: 'black' }}>{formatPrice(129)}</span><br />
+                                    {formatPrice(75)}<small style={{ fontSize: '0.75rem', color: 'black' }}>/Employee/Month</small>
                                 </span>
                             </div>
                             <div className="comp-tier comp-gold">
                                 <span className="comp-tier-icon">🥇</span>
                                 <span className="comp-tier-name">Gold</span>
                                 <span className="comp-tier-price">
-                                    <span style={{ textDecoration: 'line-through', fontSize: '1.1rem', color: 'black' }}>₹199</span><br />
-                                    ₹95<small style={{ fontSize: '0.75rem', color: 'black' }}>/Employee/Month</small>
+                                    <span style={{ textDecoration: 'line-through', fontSize: '1.1rem', color: 'black' }}>{formatPrice(199)}</span><br />
+                                    {formatPrice(95)}<small style={{ fontSize: '0.75rem', color: 'black' }}>/Employee/Month</small>
                                 </span>
                             </div>
                         </div>
