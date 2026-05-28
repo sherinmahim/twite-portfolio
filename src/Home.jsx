@@ -201,7 +201,7 @@ function Home() {
 
                 <section className="portfolio-products" id="products">
                     <div className="portfolio-section-title">
-                        <span>OUR PRODUCTS</span>
+                        <span>Twite Universe</span>
                         <h2>All <b>Twite</b> Products. All In <b>One Place.</b></h2>
                     </div>
 
