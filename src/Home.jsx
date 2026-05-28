@@ -1,908 +1,230 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { hover, animate } from 'motion';
+import React, { useEffect, useState } from 'react';
 import './App.css';
-import { useCurrency } from './CurrencyContext';
 
-const pricingCardsData = [
-    {
-        id: 0,
-        title: "Bronze",
-        price: "₹45",
-        strikePrice: "₹79",
-        goal: "Build a strong HR base with essential tools to manage employees efficiently.",
-        features: [
-            "✔ Onboarding & Offboarding",
-            "✔ Employee Database Management",
-            "✔ Document Management",
-            "✔ Time-Off Management",
-            "✔ Basic Attendance Management",
-            "✔ HR Reports",
-            "✔ Employee Self-Service Portal"
-        ],
-        content: [
-            {
-                title: "👤 Onboarding & Offboarding",
-                items: [
-                    "New Employee Registration",
-                    "Digital Joining Process",
-                    "Resignation & Exit Tracking",
-                    "Final Settlement Workflow"
-                ]
-            },
-            {
-                title: "📁 Employee Database Management",
-                items: [
-                    "Centralized Employee Records",
-                    "Department & Role Mapping",
-                    "Employee ID Generation",
-                    "Personal & Professional Details"
-                ]
-            },
-            {
-                title: "📄 Document Management",
-                items: [
-                    "Secure Document Storage",
-                    "ID & Certificate Uploads",
-                    "Offer Letter Access",
-                    "Document Expiry Alerts"
-                ]
-            },
-            {
-                title: "🕒 Time-Off Management",
-                items: [
-                    "Leave Policy Setup",
-                    "Leave Requests & Approvals",
-                    "Holiday Calendar Management",
-                    "Leave Balance Tracking"
-                ]
-            },
-            {
-                title: "⏱️ Basic Attendance Management",
-                items: [
-                    "Daily Attendance Tracking",
-                    "Clock-In / Clock-Out Records",
-                    "Shift Scheduling",
-                    "Attendance Reports"
-                ]
-            },
-            {
-                title: "📈 HR Reports",
-                items: [
-                    "Employee Headcount Reports",
-                    "Attendance Summary",
-                    "Leave Reports",
-                    "Attrition Analysis"
-                ]
-            },
-            {
-                title: "💻 Employee Self-Service Portal",
-                items: [
-                    "Employee Login Access",
-                    "Profile Updates",
-                    "Leave Applications",
-                    "Payslip & Document Access"
-                ]
-            }
-        ],
-        isPopular: false
-    },
-    {
-        id: 1,
-        title: "Silver",
-        price: "₹75",
-        strikePrice: "₹129",
-        goal: "Scale HR operations with hiring, payroll, and performance systems.",
-        features: [
-            "✔ All Bronze Features +",
-            "✔ Recruitment & Applicant Tracking System (ATS)",
-            "✔ Performance Management",
-            "✔ Roster Management",
-            "✔ Expense Management",
-            "✔ Core HR Compensation Management",
-            "✔ Basic Payroll Management",
-            "✔ HR Help Desk"
-        ],
-        content: [
-            {
-                title: "🎯 Recruitment & Applicant Tracking System (ATS)",
-                items: [
-                    "Job Posting & Vacancy Management",
-                    "Candidate Application Tracking",
-                    "Interview Scheduling",
-                    "Hiring Pipeline Monitoring"
-                ]
-            },
-            {
-                title: "📊 Performance Management",
-                items: [
-                    "Goal Setting & KPI Tracking",
-                    "Employee Performance Reviews",
-                    "Appraisal Management",
-                    "Feedback & Evaluation Reports"
-                ]
-            },
-            {
-                title: "📅 Roster Management",
-                items: [
-                    "Shift Planning & Scheduling",
-                    "Employee Shift Allocation",
-                    "Weekly / Monthly Rosters",
-                    "Shift Change Management"
-                ]
-            },
-            {
-                title: "💳 Expense Management",
-                items: [
-                    "Expense Claim Submission",
-                    "Reimbursement Tracking",
-                    "Approval Workflow",
-                    "Expense Reports"
-                ]
-            },
-            {
-                title: "💼 Core HR Compensation Management",
-                items: [
-                    "Salary Structure Setup",
-                    "Bonus & Incentive Tracking",
-                    "Compensation Planning",
-                    "CTC Management"
-                ]
-            },
-            {
-                title: "💵 Basic Payroll Management",
-                items: [
-                    "Salary Processing",
-                    "Payslip Generation",
-                    "Tax & Deduction Tracking",
-                    "Payroll Reports"
-                ]
-            },
-            {
-                title: "🛠️ HR Help Desk",
-                items: [
-                    "Employee Query Management",
-                    "Ticket Raising System",
-                    "HR Support Tracking",
-                    "Issue Resolution Dashboard"
-                ]
-            }
-        ],
-        isPopular: true
-    },
-    {
-        id: 2,
-        title: "Gold",
-        price: "₹95",
-        strikePrice: "₹199",
-        goal: "Transform HR into a data-driven, AI-powered function.",
-        features: [
-            "✔ All Silver Features +",
-            "✔ AI Bot",
-            "✔ Advanced Core HR",
-            "✔ Advanced Payroll Management",
-            "✔ Advanced HR Help desk",
-            "✔ AI Attendance with Geo-Fencing",
-            "✔ Security & Compliance",
-            "✔ Employee Portal (Web & Mobile)",
-            "✔ Advanced HR Analytics"
-
-        ],
-        content: [
-            {
-                title: "🤖 AI Bot",
-                items: [
-                    "24/7 Employee Query Assistance",
-                    "Instant HR Policy Support",
-                    "Automated Task Guidance",
-                    "Smart Workflow Assistance"
-                ]
-            },
-            {
-                title: "💸 Advanced Payroll Management",
-                items: [
-                    "Automated Salary Processing",
-                    "Tax & Compliance Automation",
-                    "Multi-Component Salary Management",
-                    "Advanced Payroll Reports"
-                ]
-            },
-            {
-                title: "📍 AI Attendance with Geo-Fencing",
-                items: [
-                    "Location-Based Attendance Tracking",
-                    "Geo-Fenced Clock-In / Clock-Out",
-                    "Remote Workforce Monitoring",
-                    "AI-Powered Attendance Accuracy"
-                ]
-            },
-            {
-                title: "🔒 Security & Compliance",
-                items: [
-                    "Role-Based Access Control",
-                    "Data Encryption & Protection",
-                    "Compliance Monitoring",
-                    "Audit Trails & Reporting"
-                ]
-            },
-            {
-                title: "📡 Advanced HR Analytics",
-                items: [
-                    "Predictive Workforce Insights",
-                    "Advanced Performance Metrics",
-                    "Attrition & Retention Analysis",
-                    "Custom Executive Dashboards"
-                ]
-            }
-        ],
-        isPopular: false
-    }
+const products = [
+    ['06', 'Twite Schola', 'Digital platforms for Schools, Colleges & EdTech Businesses.', 'cap', 'blue', '🎓'],
+    ['02', 'Twite HRMS', 'Complete HR, Attendance, Payroll & Workforce Automation Platform.', 'users', 'green', '👥'],
+    ['07', 'Twite ATS', 'End-to-end Recruitment & Applicant Tracking System.', 'person', 'pink', '🧑‍💼'],
+    ['06', 'Twite Attendance', 'AI-based Face Recognition Attendance Ecosystem.', 'scan', 'orange', '📸'],
+    ['05', 'Twite Accounting', 'Accounting, ledgers, invoices, expenses and financial reporting platform.', 'wallet', 'blue', '💼'],
+    ['06', 'Twite Safe Touch', 'Smart safety, touchless access and visitor protection system.', 'fingerprint', 'teal', '🛡️'],
+    ['07', 'Twite Warehouse System', 'Inventory, stock movement and warehouse operations management.', 'warehouse', 'green', '🏭'],
+    ['08', 'Twite Tutor Bot', 'AI learning assistant for tutoring, doubt solving and guided practice.', 'bot', 'blue', '🤖'],
+    ['09', 'Twite Stay', 'Smart platform for hotels, hostels, PGs and rental management.', 'bed', 'violet', '🏨'],
+    ['10', 'Twite Doc', 'Document storage, approvals, sharing and workflow automation.', 'doc', 'sky', '📄'],
+    ['11', 'Twite AI Face Track', 'Face recognition tracking for attendance, security and access insights.', 'scan', 'orange', '👁️'],
+    ['12', 'Twite Q&A Bot', 'Conversational bot for FAQs, knowledge support and instant answers.', 'chat', 'green', '💬'],
+    ['13', 'Twite Retail Billing System', 'POS billing, invoices, inventory and retail counter management.', 'receipt', 'pink', '🧾'],
+    ['14', 'Twite Assessment Bot', 'AI assessment builder for tests, scoring and candidate evaluation.', 'clipboard', 'blue', '📝'],
+    ['15', 'Twite Task Management', 'Plan, assign, track and complete team tasks from one workspace.', 'checklist', 'violet', '✅'],
+    ['16', 'Twite AI Sales Agent', 'AI sales assistant for lead follow-up, qualification and customer engagement.', 'target', 'orange', '🎯'],
+    ['17', 'Twite Boutique App', 'Boutique billing, catalog, orders and customer management app.', 'store', 'pink', '🛍️'],
+    ['18', 'Twite HR Agent', 'AI HR assistant for policies, employee queries and HR workflows.', 'briefcase', 'teal', '💼'],
+    ['19', 'Twite Pet Selling', 'Pet store sales, listings, customer orders and inventory management.', 'heart', 'green', '🐾'],
+    ['20', 'Twite HR Grievance Bot', 'Confidential grievance intake, routing and resolution tracking bot.', 'shield', 'violet', '⚖️'],
 ];
 
+const industries = [
+    ['bed', 'Hospitality'],
+    ['cap', 'Education'],
+    ['briefcase', 'Corporate'],
+    ['person', 'Staffing'],
+    ['building', 'Real Estate'],
+    ['cart', 'Retail'],
+    ['heart', 'Healthcare'],
+    ['server', 'Enterprise IT'],
+    ['truck', 'Logistics'],
+    ['network', 'Manufacturing'],
+];
 
+const orbitItems = [
+    ['AI-Powered', 'Intelligence', 'chip', 'top'],
+    ['Scalable', 'Solutions', 'settings', 'rightTop'],
+    ['Customer', 'Focused', 'pin', 'rightBottom'],
+    ['Secure &', 'Reliable', 'shield', 'leftBottom'],
+    ['Unified', 'Ecosystem', 'nodes', 'leftTop'],
+];
 
+const productLinks = {
+    'Twite HRMS': 'https://hrmssales.twite.ai/',
+    'Twite Schola': 'https://erpsales.twite.ai/',
+    'Twite ATS': 'https://atssales.twite.ai/',
+    'Twite Attendance': 'https://atsales.twite.ai/',
+    'Twite Accounting': 'https://accsales.twite.ai/',
+};
 
+function getProductLink(title) {
+    return productLinks[title] || '#contact';
+}
+
+function Icon({ name }) {
+    const common = {
+        width: '28',
+        height: '28',
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: '1.9',
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+        'aria-hidden': 'true',
+    };
+
+    const paths = {
+        building: <><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /><path d="M16 8h2a2 2 0 0 1 2 2v11" /><path d="M8 7h.01M12 7h.01M8 11h.01M12 11h.01M8 15h.01M12 15h.01" /><path d="M3 21h18" /></>,
+        users: <><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" /><circle cx="9.5" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.7" /><path d="M16 3.2a4 4 0 0 1 0 7.6" /></>,
+        team: <><path d="M17 21v-2a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v2" /><circle cx="10" cy="7" r="4" /><path d="M21 21v-2a3 3 0 0 0-2-2.8" /><path d="M17 4a3 3 0 0 1 0 6" /></>,
+        link: <><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1" /><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1" /></>,
+        scan: <><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" /><rect x="8" y="8" width="8" height="8" rx="2" /><path d="M12 5v2M12 17v2M5 12h2M17 12h2" /></>,
+        code: <><path d="m8 9-4 3 4 3" /><path d="m16 9 4 3-4 3" /><path d="m14 4-4 16" /></>,
+        cap: <><path d="m22 10-10-5-10 5 10 5 10-5Z" /><path d="M6 12v5c3 2 9 2 12 0v-5" /></>,
+        person: <><circle cx="12" cy="7" r="4" /><path d="M5.5 21a6.5 6.5 0 0 1 13 0" /></>,
+        id: <><rect x="4" y="5" width="16" height="14" rx="2" /><circle cx="10" cy="11" r="2.5" /><path d="M15 10h2M15 14h2M8 16c1.2-1.1 2.8-1.1 4 0" /></>,
+        wallet: <><path d="M3 7h15a3 3 0 0 1 3 3v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" /><path d="M3 7l12-3v3" /><path d="M17 13h.01" /></>,
+        bars: <><path d="M5 20V10" /><path d="M12 20V4" /><path d="M19 20v-7" /></>,
+        calendar: <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16M8 14h3M13 14h3M8 17h3" /></>,
+        clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /><path d="M17 18l3 3" /></>,
+        card: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18M16 15h2" /></>,
+        doc: <><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v5h5M10 13h6M10 17h4" /></>,
+        bell: <><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></>,
+        chat: <><path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.5-4A8 8 0 1 1 21 12Z" /><path d="M8 12h.01M12 12h.01M16 12h.01" /></>,
+        target: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M17 7l4-4M17 3h4v4" /></>,
+        cart: <><circle cx="9" cy="20" r="1" /><circle cx="18" cy="20" r="1" /><path d="M3 4h2l3 12h10l3-8H7" /></>,
+        phone: <><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></>,
+        shield: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-5" /></>,
+        fingerprint: <><path d="M12 10a3 3 0 0 1 3 3c0 2.2-.8 4.4-2.2 6.1" /><path d="M8.8 18.5c.8-1.4 1.2-3.2 1.2-5.5a2 2 0 1 1 4 0" /><path d="M6 13a6 6 0 0 1 12 0c0 1.4-.2 2.8-.6 4.1" /><path d="M4.2 17A10 10 0 0 1 4 13a8 8 0 0 1 16 0c0 2.2-.4 4.1-1.1 5.8" /><path d="M9.2 4.5A9 9 0 0 1 12 4a9 9 0 0 1 2.8.5" /></>,
+        warehouse: <><path d="M3 10.5 12 4l9 6.5" /><path d="M5 10v10h14V10" /><path d="M8 20v-6h8v6" /><path d="M8 14h8M10 17h4" /></>,
+        bot: <><rect x="5" y="8" width="14" height="10" rx="3" /><path d="M12 8V4" /><circle cx="9" cy="13" r="1" /><circle cx="15" cy="13" r="1" /><path d="M9 17h6M4 12H2M22 12h-2" /></>,
+        receipt: <><path d="M6 3h12v18l-2-1-2 1-2-1-2 1-2-1-2 1V3Z" /><path d="M9 8h6M9 12h6M9 16h3" /></>,
+        clipboard: <><rect x="6" y="5" width="12" height="16" rx="2" /><path d="M9 5a3 3 0 0 1 6 0" /><path d="M9 12h6M9 16h4" /></>,
+        checklist: <><path d="m5 7 2 2 4-4" /><path d="M13 8h6" /><path d="m5 15 2 2 4-4" /><path d="M13 16h6" /></>,
+        store: <><path d="M4 10h16l-1.5-5h-13Z" /><path d="M5 10v10h14V10" /><path d="M8 20v-6h8v6" /><path d="M4 10c0 1.5 1.2 2.5 2.5 2.5S9 11.5 9 10c0 1.5 1.2 2.5 3 2.5s3-1 3-2.5c0 1.5 1.2 2.5 2.5 2.5S20 11.5 20 10" /></>,
+        chip: <><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3" /></>,
+        settings: <><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" /><path d="M3 12h2M19 12h2M12 3v2M12 19v2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" /></>,
+        pin: <><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z" /><circle cx="12" cy="10" r="2" /></>,
+        nodes: <><circle cx="7" cy="8" r="3" /><circle cx="17" cy="8" r="3" /><circle cx="12" cy="17" r="3" /><path d="M10 9.5 12 14M14 14l2-4.5M10 8h4" /></>,
+        bed: <><path d="M4 11V5M4 11h16M20 11v8M4 19v-8M7 11V8h6v3" /></>,
+        briefcase: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5h6v2M3 12h18" /></>,
+        heart: <><path d="M20.8 5.6a5.4 5.4 0 0 0-7.6 0L12 6.8l-1.2-1.2a5.4 5.4 0 1 0-7.6 7.6L12 22l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z" /></>,
+        server: <><rect x="4" y="4" width="16" height="6" rx="1" /><rect x="4" y="14" width="16" height="6" rx="1" /><path d="M8 7h.01M8 17h.01" /></>,
+        truck: <><path d="M3 6h12v10H3z" /><path d="M15 10h4l2 3v3h-6" /><circle cx="7" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></>,
+        network: <><circle cx="12" cy="5" r="3" /><circle cx="5" cy="19" r="3" /><circle cx="19" cy="19" r="3" /><path d="M10.5 7.5 6.5 16M13.5 7.5 17.5 16M8 19h8" /></>,
+    };
+
+    return <svg {...common}>{paths[name] || paths.chip}</svg>;
+}
 
 function Home() {
-    const { formatPrice } = useCurrency();
-    const [activeIndex, setActiveIndex] = useState(1);
-    const [featIndex, setFeatIndex] = useState(0);
-    const [isInteracting, setIsInteracting] = useState(false);
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedPlan, setSelectedPlan] = useState(null);
     const [isScrolled, setIsScrolled] = useState(false);
     const [isVisible, setIsVisible] = useState(true);
     const [lastScrollY, setLastScrollY] = useState(0);
-    const videoRef = useRef(null);
-    const featuresScrollRef = useRef(null);
-    const [isHoveringFeatures, setIsHoveringFeatures] = useState(false);
-
-    // AUTO-SCROLL FOR FEATURES GRID
-    useEffect(() => {
-        const scrollContainer = featuresScrollRef.current;
-        if (!scrollContainer || isHoveringFeatures) return;
-
-        const scrollSpeed = 1; // pixels per frame
-        let animationFrameId;
-
-        const scroll = () => {
-            if (scrollContainer) {
-                scrollContainer.scrollLeft += scrollSpeed;
-
-                // Reset to beginning if we reached the end (for seamless look)
-                if (scrollContainer.scrollLeft >= (scrollContainer.scrollWidth - scrollContainer.clientWidth)) {
-                    scrollContainer.scrollLeft = 0;
-                }
-            }
-            animationFrameId = requestAnimationFrame(scroll);
-        };
-
-        animationFrameId = requestAnimationFrame(scroll);
-
-        return () => cancelAnimationFrame(animationFrameId);
-    }, [isHoveringFeatures]);
 
     useEffect(() => {
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
             setIsScrolled(currentScrollY > 50);
-
-            if (currentScrollY > lastScrollY && currentScrollY > 200) {
-                setIsVisible(false);
-            } else {
-                setIsVisible(true);
-            }
+            setIsVisible(!(currentScrollY > lastScrollY && currentScrollY > 200));
             setLastScrollY(currentScrollY);
         };
+
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, [lastScrollY]);
 
-    const toggleVideo = (e) => {
-        if (e) e.preventDefault();
-        if (videoRef.current) {
-            videoRef.current.play();
-            document.getElementById('video')?.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
-
-    const handleDragEnd = (event, info) => {
-        const swipeThreshold = 50;
-        if (info.offset.x < -swipeThreshold) {
-            setActiveIndex((prev) => (prev + 1) % pricingCardsData.length);
-        } else if (info.offset.x > swipeThreshold) {
-            setActiveIndex((prev) => (prev - 1 + pricingCardsData.length) % pricingCardsData.length);
-        }
-    };
-
-    useEffect(() => {
-        if (isInteracting) return;
-
-        const interval = setInterval(() => {
-            setActiveIndex((prev) => (prev + 1) % pricingCardsData.length);
-        }, 3000);
-        return () => clearInterval(interval);
-    }, [isInteracting]);
-
-    useEffect(() => {
-        const cards = document.querySelectorAll('.headache-card');
-        if (cards.length > 0) {
-            // Apply initial grayscale
-            cards.forEach(card => {
-                const img = card.querySelector('img');
-                if (img) img.style.filter = 'grayscale(100%)';
-            });
-
-            const cancelHover = hover(cards, (element) => {
-                animate(element, { y: -8, scale: 1.02, filter: 'drop-shadow(0 15px 30px rgba(0,0,0,0.2))' }, { duration: 0.3 });
-
-                const img = element.querySelector('img');
-                if (img) animate(img, { filter: 'grayscale(0%)' }, { duration: 0.3 });
-
-                return () => {
-                    animate(element, { y: 0, scale: 1, filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.1))' }, { duration: 0.3 });
-                    if (img) animate(img, { filter: 'grayscale(100%)' }, { duration: 0.3 });
-                };
-            });
-            return () => cancelHover();
-        }
-    }, []);
-
-    useEffect(() => {
-        const handleRipple = (event) => {
-            const button = event.target.closest("button, .btn-primary, .btn-secondary-white, .book-demo-btn, .cta-btn");
-            if (!button) return;
-
-            button.classList.add("ripple-button");
-
-            const circle = document.createElement("span");
-            const diameter = Math.max(button.clientWidth, button.clientHeight);
-            const radius = diameter / 2;
-
-            const rect = button.getBoundingClientRect();
-            circle.style.width = circle.style.height = `${diameter}px`;
-            circle.style.left = `${event.clientX - rect.left - radius}px`;
-            circle.style.top = `${event.clientY - rect.top - radius}px`;
-            circle.classList.add("ripple");
-
-            button.appendChild(circle);
-
-            setTimeout(() => {
-                circle.remove();
-            }, 600);
-        };
-
-        document.addEventListener("mousedown", handleRipple);
-        return () => document.removeEventListener("mousedown", handleRipple);
-    }, []);
-
     return (
-        <div className="scholarly-container">
-            {/* NAVIGATIONBAR */}
+        <div className="scholarly-container portfolio-page">
             <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : ''} ${!isVisible ? 'navbar-hidden' : ''}`}>
-                <div className="logo" style={{ width: isScrolled ? '180px' : '220px', transition: 'width 0.4s ease' }}>
-                    <img src="/hrms_logo.png" alt="HRMS Logo" />
+                <div className="logo" style={{ width: isScrolled ? '210px' : '260px', transition: 'width 0.4s ease' }}>
+                    <img src="/twite_logo.png" alt="Twite Logo" />
                 </div>
 
                 <div className="nav-links">
-                    <a href="#features">Features</a>
-                    <a href="#pricing">Pricing</a>
-                    <a href="#comparison">Comparison</a>
+                    <a href="#products">Products</a>
                     <a href="#contact">Contact Us</a>
                 </div>
             </nav>
 
-            {/* HERO SECTION (REMOVED) */}
-            {false && (
-                <section className="hero-section scholarly-hero">
-                    <div className="trust-badge">
-                        <span className="sparkle">✨</span> Trusted by 1,200+ schools across India
+            <main className="portfolio-shell">
+                <section className="portfolio-hero" id="features">
+                    <div className="portfolio-hero-copy">
+                        <div className="portfolio-kicker">TWITE PRODUCT PORTFOLIO</div>
+                        <h1>
+                            One Ecosystem.
+                            <span>Limitless Possibilities.</span>
+                        </h1>
+                        <p>
+                            20+ AI-powered products. A premium portfolio experience where businesses discover Twite’s complete ecosystem of AI products, enterprise platforms, HR solutions, hospitality systems, automation tools and digital transformation services — all in one place.
+                        </p>
+                        <div className="portfolio-actions">
+                            <a className="portfolio-primary" href="#products">Explore All Products <span>-&gt;</span></a>
+                        </div>
                     </div>
-                    <h1>Run Your Entire School on <br />One Simple <span className="gradient-text">Platform</span></h1>
-                    <p className="hero-description">
-                        Manage attendance, fees, academics, and communication — all in one place.
-                    </p>
-                    <div className="price-info">
-                        Starts at just {formatPrice(20)} <strong>per Student/Month</strong>
-                    </div>
-                    <div className="hero-btns">
-                        <a href="#contact" className="btn-primary">Talk to sales</a>
+
+                    <div className="portfolio-orbit" aria-label="Twite product ecosystem">
+                        <div className="orbit-ring orbit-ring-one"></div>
+                        <div className="orbit-ring orbit-ring-two"></div>
+                        <div className="orbit-ring orbit-ring-three"></div>
+                        <div className="orbit-path"></div>
+                        <div className="orbit-center">
+                            <img src="/twite_logo.png" alt="Twite AI Technologies" />
+                        </div>
+                        {orbitItems.map(([title, subtitle, icon, position]) => (
+                            <div className={`orbit-node orbit-${position}`} key={position}>
+                                <span><Icon name={icon} /></span>
+                                <strong>{title}</strong>
+                                <small>{subtitle}</small>
+                            </div>
+                        ))}
+                        <i className="orbit-dot dot-one"></i>
+                        <i className="orbit-dot dot-two"></i>
+                        <i className="orbit-dot dot-three"></i>
+                        <i className="orbit-dot dot-four"></i>
                     </div>
                 </section>
-            )}
 
-            {/* EXACT IMAGE RECREATION HERO */}
-            <section className="recreated-hero">
-                <div className="hero-container">
-                    <div className="hero-flex">
-                        <div className="hero-content">
-                            <div className="hero-badge">ALL-IN-ONE AI HRMS</div>
-                            <h1 className="hero-main-title">
-                                Smarter <span className="highlight-accent">HR</span><br />
-                                Starts <span className="highlight-accent">Here.</span>
-                            </h1>
+                <section className="portfolio-industries">
+                    <div className="industry-title">SOLUTIONS ACROSS INDUSTRIES</div>
+                    <div className="industry-grid">
+                        {industries.map(([icon, label]) => (
+                            <div className="industry-item" key={label}>
+                                <Icon name={icon} />
+                                <span>{label}</span>
+                            </div>
+                        ))}
+                    </div>
+                </section>
 
-                            <p className="hero-description">
-                                Manage your entire workforce — from hiring to payroll — in one intelligent platform.<br />
-                                No complexity. No hidden costs. Just results.
-                            </p>
-                            {/* Removed Carousel */}
-                        </div>
+                <section className="portfolio-products" id="products">
+                    <div className="portfolio-section-title">
+                        <span>OUR PRODUCTS</span>
+                        <h2>All <b>Twite</b> Products. All In <b>One Place.</b></h2>
                     </div>
 
-
-
-                    <div className="hero-stats-capsule">
-                        <div className="stats-left-text">
-                            <h3>A Perfect Fit for Every Enterprise</h3>
-                            <p>From small startups to the global corporates.</p>
-                        </div>
-
-                        <div className="stats-grid">
-                            <div className="stat-card">
-                                <div className="stat-card-icon">
-                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2" /><line x1="9" y1="22" x2="9" y2="22" /><line x1="15" y1="22" x2="15" y2="22" /><line x1="8" y1="6" x2="8" y2="6" /><line x1="12" y1="6" x2="12" y2="6" /><line x1="16" y1="6" x2="16" y2="6" /><line x1="8" y1="10" x2="8" y2="10" /><line x1="12" y1="10" x2="12" y2="10" /><line x1="16" y1="10" x2="16" y2="10" /><line x1="8" y1="14" x2="8" y2="14" /><line x1="12" y1="14" x2="12" y2="14" /><line x1="16" y1="14" x2="16" y2="14" /><line x1="8" y1="18" x2="8" y2="18" /><line x1="12" y1="18" x2="12" y2="18" /><line x1="16" y1="18" x2="16" y2="18" /></svg>
+                    <div className="portfolio-product-grid">
+                        {products.map(([number, title, description, icon, tone, emoji]) => (
+                            <a className="portfolio-product-card" href={getProductLink(title)} key={`${number}-${title}`}>
+                                <div className={`product-icon product-${tone}`}>
+                                    <span className="product-emoji" aria-hidden="true">{emoji}</span>
                                 </div>
-                                <div className="stat-card-text">
-                                    <span className="stat-num">100+</span>
-                                    <span className="stat-label">Enterprises <br />Trust Us</span>
-                                </div>
-                            </div>
-                            <div className="stat-divider"></div>
-                            <div className="stat-card">
-                                <div className="stat-card-icon">
-                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="8.5" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M18 7a4 4 0 1 0 0 8" /></svg>
-                                </div>
-                                <div className="stat-card-text">
-                                    <span className="stat-num">50K+</span>
-                                    <span className="stat-label">Employees <br />Managed</span>
-                                </div>
-                            </div>
-                            <div className="stat-divider"></div>
-                            <div className="stat-card">
-                                <div className="stat-card-icon">
-                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" /><path d="m9 12 2 2 4-4" /></svg>
-                                </div>
-                                <div className="stat-card-text">
-                                    <span className="stat-num">5K+</span>
-                                    <span className="stat-label">Payrolls <br />Processed</span>
-                                </div>
-                            </div>
-                            <div className="stat-divider"></div>
-                            <div className="stat-card">
-                                <div className="stat-card-icon">
-                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
-                                </div>
-                                <div className="stat-card-text">
-                                    <span className="stat-num">99.9%</span>
-                                    <span className="stat-label">System <br />Uptime</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="stats-right-action">
-                            <a href="#video" className="stats-demo-btn" onClick={toggleVideo}>
-                                <div className="btn-icon">
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                </div>
-                                <div className="btn-content">
-                                    <strong>Click for a Video</strong>
-                                    <span>Watch how Twite HRMS works</span>
-                                </div>
-                                <div className="btn-arrow">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                                <div>
+                                    <h3>{title}</h3>
+                                    <p>{description}</p>
+                                    <span className="portfolio-product-link">Explore <span>-&gt;</span></span>
                                 </div>
                             </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* NEW 12 FEATURES GRID SECTION */}
-            <section className="features-section" id="features">
-                <div className="features-container">
-                    <div className="section-header">
-                        <h2>Everything You Need to Manage Your Workforce</h2>
-                        <p>A comprehensive suite of AI-powered tools designed for modern HR operations.</p>
-                    </div>
-
-                    <div
-                        className="hero-feature-grid"
-                        ref={featuresScrollRef}
-                        onMouseEnter={() => setIsHoveringFeatures(true)}
-                        onMouseLeave={() => setIsHoveringFeatures(false)}
-                    >
-                        {[
-                            {
-                                title: "Ease of Use",
-                                desc: "Zero learning curve. An intuitive interface designed for maximum productivity and effortless HR management.",
-                                icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></svg>
-                            },
-                            {
-                                title: "All-in-One Platform",
-                                desc: "No more juggling systems. Core HR, Payroll, Recruitment, and Analytics — all connected. Everything simple.",
-                                icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
-                            },
-                            {
-                                title: "Go Live in Days",
-                                desc: "Designed for speed. Quick onboarding and easy setup mean you start managing HR operations almost instantly.",
-                                icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.71-2.13 0-3-.5-.6-1.27-1.01-2-1z" /><path d="M12 12l-3 3" /><path d="M16 8l-3 3" /><path d="M19.07 4.93a10 10 0 0 0-14.14 0l1.41 1.41a8 8 0 0 1 11.32 0l1.41-1.41z" /><path d="M12 2v3" /><path d="M22 12h-3" /><path d="M2 12h3" /><path d="M12 22v-3" /></svg>
-                            },
-                            {
-                                title: "Cost Effective",
-                                desc: "Enterprise-grade power at a fraction of the cost. Pay only for what you need, with no hidden implementation fees.",
-                                icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
-                            },
-                            {
-                                title: "White Label",
-                                desc: "Your brand, your identity. Complete custom domain and logo integration for a fully white-labeled experience.",
-                                icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>
-                            },
-                            {
-                                title: "AI - Attendance",
-                                desc: "Twite brings real intelligence into HR: AI Attendance with Geo-fencing, Chatbots, and Smart Workforce Insights.",
-                                icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 8v4l3 3" /></svg>
-                            },
-                            {
-                                title: "Powerful Insights",
-                                desc: "Make better decisions with real-time data: Advanced analytics, attendance trends, and actionable reports.",
-                                icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18" /><path d="M18 17l-6-6-4 4-5-5" /></svg>
-                            },
-                            {
-                                title: "Built for Modern Teams",
-                                desc: "Mobile & web access with a self-service portal. HR that your employees will actually enjoy using.",
-                                icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-                            },
-                            {
-                                title: "Competitive Edge",
-                                desc: "Modern like Keka, simpler than Darwinbox, and more complete than Zoho. The perfect balance of power.",
-                                icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg>
-                            },
-                            // Duplicate for seamless infinite scroll
-                            {
-                                title: "Ease of Use",
-                                desc: "Zero learning curve. An intuitive interface designed for maximum productivity and effortless HR management.",
-                                icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></svg>
-                            },
-                        ].map((feat, index) => (
-                            <div key={index} className="grid-feat-card">
-                                <div className="feat-card-header-row">
-                                    <div className="feat-card-icon-circle">
-                                        {feat.icon}
-                                    </div>
-                                    <h4>{feat.title}</h4>
-                                </div>
-                                <div className="feat-card-content">
-                                    <p>{feat.desc}</p>
-                                </div>
-                            </div>
                         ))}
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* STILL MANAGING MANUALLY SECTION */}
-            <section className="manual-headaches-section" id="video">
-                <div className="section-header">
-                    <h2>AI-Powered HRMS Built for Growing Businesses.
-                    </h2>
-                    <p>Discover how one powerful platform simplifies employee management from hiring to automated payroll.</p>
-                </div>
-
-                <div className="manual-video-wrap">
-                    <video
-                        ref={videoRef}
-                        className="manual-video"
-                        playsInline
-                        controls
-                        preload="metadata"
-                    >
-                        <source src="/twite_hrms_video.mp4" type="video/mp4" />
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-
-                <div className="hero-btns" style={{ display: "flex", justifyContent: "center", marginTop: "40px" }}>
-                    <a href="#contact" className="btn-primary" style={{ textDecoration: "none" }}>Talk To Sales</a>
-                </div>
-            </section>
-
-
-            <section className="pricing-section" id="pricing">
-                <h2>Simple, Transparent Pricing</h2>
-                <p>Choose a plan that fits your company's workforce and scale</p>
-
-                <div className="limited-offer-banner">
-                    <div className="offer-tag">✨ LIMITED TIME OFFER</div>
-                    <div className="offer-items">
-                        <div className="offer-pill"><span>🎁</span> FREE Implementation ({formatPrice(0)} cost)</div>
-                        <div className="offer-pill"><span>🎓</span> FREE Training & Onboarding</div>
-                        <div className="offer-pill"><span>💎</span> Up to 20% Renewal Discount</div>
+                <section className="portfolio-digital">
+                    <div>
+                        <h2>Your Complete Partner in <span>Digital Transformation</span></h2>
+                        <p>From staffing to software, automation to AI - Twite builds scalable solutions that empower modern businesses.</p>
                     </div>
-                </div>
+                    <a href="#contact">Contact Us <span>-&gt;</span></a>
+                </section>
+            </main>
 
-                <div
-                    className="pricing-carousel-container"
-                    style={{ position: 'relative', height: '620px', display: 'flex', justifyContent: 'center', alignItems: 'center', perspective: '1200px', overflow: 'hidden', width: '100%', maxWidth: '1000px', margin: '0 auto' }}
-                    onMouseEnter={() => setIsInteracting(true)}
-                    onMouseLeave={() => setIsInteracting(false)}
-                    onTouchStart={() => setIsInteracting(true)}
-                    onTouchEnd={() => setIsInteracting(false)}
-                >
-                    <AnimatePresence initial={false}>
-                        {pricingCardsData.map((card, index) => {
-                            let position = "right";
-                            if (index === activeIndex) position = "center";
-                            else if (index === (activeIndex - 1 + 3) % 3) position = "left";
-
-                            const variants = {
-                                center: { x: "0%", scale: 0.95, rotateY: 0, zIndex: 10, opacity: 1 },
-                                left: { x: "-48%", scale: 0.75, rotateY: 20, zIndex: 5, opacity: 0.6 },
-                                right: { x: "48%", scale: 0.75, rotateY: -20, zIndex: 5, opacity: 0.6 }
-                            };
-
-                            return (
-                                <motion.div
-                                    key={card.id}
-                                    className={`pricing-card ${card.isPopular ? 'popular' : ''} ${card.title.toLowerCase()}-tier`}
-                                    style={{ position: 'absolute', cursor: 'grab' }}
-                                    initial={false}
-                                    animate={position}
-                                    variants={variants}
-                                    transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        setActiveIndex(index);
-                                    }}
-                                    onMouseEnter={() => {
-                                        setIsInteracting(true);
-                                    }}
-                                    onMouseLeave={() => {
-                                        setIsInteracting(false);
-                                    }}
-                                    whileHover={{ scale: position === "center" ? 1.05 : 0.9 }}
-                                    drag="x"
-                                    dragConstraints={{ left: 0, right: 0 }}
-                                    dragElastic={0.2}
-                                    onDragEnd={handleDragEnd}
-                                >
-                                    {card.isPopular && <div className="tag">Most Popular</div>}
-                                    <h3>
-                                        {card.title === 'Bronze' && '\uD83E\uDD49 '}
-                                        {card.title === 'Silver' && '\uD83E\uDD48 '}
-                                        {card.title === 'Gold' && '\uD83E\uDD47 '}
-                                        {false && (
-                                            <>
-                                                {card.title === 'Bronze' && '🥉 '}
-                                                {card.title === 'Silver' && '🥈 '}
-                                                {card.title === 'Gold' && '🥇 '}
-                                            </>
-                                        )}
-                                        {card.title} Plan
-                                    </h3>
-                                    <h1 style={{ whiteSpace: 'nowrap', display: 'flex', justifyContent: 'center', alignItems: 'baseline' }}>
-                                        <span style={{ fontSize: '1.5rem', textDecoration: 'line-through', color: 'black', marginRight: '8px' }}>{formatPrice(card.strikePrice)}</span>
-                                        {formatPrice(card.price)}
-                                        <span style={{ fontSize: '13px', fontWeight: '800', marginLeft: '4px' }}>/Employee/Month</span>
-                                    </h1>
-                                    <b><p className="pricing-card-goal" style={{
-                                        fontSize: '0.75rem',
-                                        color: card.title === 'Bronze' ? '#9c4221' : card.title === 'Silver' ? '#475569' : '#b45309',
-                                        marginBottom: '10px',
-                                        backgroundColor: card.title === 'Bronze' ? '#fffcf0' : card.title === 'Silver' ? '#f8fafc' : '#fffdf2',
-                                        padding: '5px 12px',
-                                        borderRadius: '20px',
-                                        display: 'inline-block',
-                                        marginTop: '5px',
-                                        border: `1px solid ${card.title === 'Bronze' ? '#fbd38d' : card.title === 'Silver' ? '#cbd5e1' : '#fef3c7'}`
-                                    }}>
-                                        👉 <strong style={{ fontWeight: '800' }}>Goal:</strong> <span style={{ fontWeight: '500' }}>{card.goal}</span>
-                                    </p></b>
-                                    <ul style={{ listStyle: 'none', padding: 0 }}>
-                                        {card.features.map((f, i) => (
-                                            <motion.li
-                                                key={i}
-                                                whileHover={{
-                                                    textShadow: "0px 0px 10px rgba(0, 136, 255, 0.7)",
-                                                    scale: 1.05,
-                                                    x: 5,
-                                                    color: "#0056b3"
-                                                }}
-                                                transition={{ duration: 0.2 }}
-                                                style={{ cursor: 'pointer', originX: 0, fontSize: card.title === 'Gold' ? '13.5px' : card.title === 'Bronze' ? '14px' : '13px' }}
-                                            >
-                                                {f}
-                                            </motion.li>
-                                        ))}
-                                    </ul>
-                                    <button
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setSelectedPlan(card);
-                                            setIsModalOpen(true);
-                                        }}
-                                    >
-                                        View More
-                                    </button>
-                                </motion.div>
-                            );
-                        })}
-                    </AnimatePresence>
-                </div>
-
-                {/* INTEGRATED ADD-ONS STRIP */}
-                <div className="pricing-addons-wrapper">
-                    <div className="addon-offer-box flagship">
-                        <div className="addon-offer-badge">FLAGSHIP ADD-ON</div>
-                        <div className="addon-offer-content">
-                            <div className="addon-offer-main">
-                                <h4>AI Pack</h4>
-                                <div className="price-tag">{formatPrice(15)}<span>/Emp/Mo</span></div>
-                            </div>
-                            <ul className="addon-offer-details">
-                                <li>AI Attendance with Geo-fencing</li>
-                                <li>Smart anomaly & proxy detection</li>
-                                <li>Auto alerts & AI-driven insights</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div className="addon-offer-box flagship">
-                        <div className="addon-offer-badge">FLAGSHIP ADD-ON</div>
-                        <div className="addon-offer-content">
-                            <div className="addon-offer-main">
-                                <h4>Compliance & Payroll Pro</h4>
-                                <div className="price-tag">{formatPrice(20)}<span>/Emp/Mo</span></div>
-                            </div>
-                            <ul className="addon-offer-details">
-                                <li>PF, ESI & TDS automation</li>
-                                <li>Statutory filings & Form 16</li>
-                                <li>Audit-ready compliance reports</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div className="addon-offer-box flagship">
-                        <div className="addon-offer-badge">FLAGSHIP ADD-ON</div>
-                        <div className="addon-offer-content">
-                            <div className="addon-offer-main">
-                                <h4>Advanced Analytics</h4>
-                                <div className="price-tag">{formatPrice(15)}<span>/Emp/Mo</span></div>
-                            </div>
-                            <ul className="addon-offer-details">
-                                <li>Attrition & Turnover insights</li>
-                                <li>Hiring funnel & pipeline data</li>
-                                <li>Department performance trends</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* FEATURE COMPARISON TABLE */}
-            <section className="comparison-section" id="comparison">
-                <div className="comparison-header">
-                    <h2>What's Included in <span>Each Plan</span></h2>
-                    <p>See exactly what you get — no surprises.</p>
-                </div>
-
-
-
-                <div className="comparison-wrapper">
-                    {/* Sticky column headers */}
-                    <div className="comparison-table">
-                        <div className="comp-head-row">
-                            <div className="comp-feature-label comp-logo-cell">
-                                <span className="comp-features-text">FEATURES</span>
-                            </div>
-                            <div className="comp-tier comp-bronze">
-                                <span className="comp-tier-icon">🥉</span>
-                                <span className="comp-tier-name">Bronze</span>
-                                <span className="comp-tier-price">
-                                    <span style={{ textDecoration: 'line-through', fontSize: '1.1rem', color: 'black' }}>{formatPrice(79)}</span><br />
-                                    {formatPrice(45)}<small style={{ fontSize: '0.75rem', color: 'black' }}>/Employee/Month</small>
-                                </span>
-                            </div>
-                            <div className="comp-tier comp-silver popular-tier">
-                                <div className="comp-popular-badge">Most Popular</div>
-                                <span className="comp-tier-icon">🥈</span>
-                                <span className="comp-tier-name">Silver</span>
-                                <span className="comp-tier-price">
-                                    <span style={{ textDecoration: 'line-through', fontSize: '1.1rem', color: 'black' }}>{formatPrice(129)}</span><br />
-                                    {formatPrice(75)}<small style={{ fontSize: '0.75rem', color: 'black' }}>/Employee/Month</small>
-                                </span>
-                            </div>
-                            <div className="comp-tier comp-gold">
-                                <span className="comp-tier-icon">🥇</span>
-                                <span className="comp-tier-name">Gold</span>
-                                <span className="comp-tier-price">
-                                    <span style={{ textDecoration: 'line-through', fontSize: '1.1rem', color: 'black' }}>{formatPrice(199)}</span><br />
-                                    {formatPrice(95)}<small style={{ fontSize: '0.75rem', color: 'black' }}>/Employee/Month</small>
-                                </span>
-                            </div>
-                        </div>
-
-                        {/* Category: Core HR */}
-                        <div className="comp-category-row"><span>Core HR</span></div>
-                        {[
-                            ["Onboarding & Offboarding", true, true, true],
-                            ["Employee Database Manage", true, true, true],
-                            ["Document Management", true, true, true],
-                            ["Time-off Management (Leave)", true, true, true],
-                            ["Attendance", "Basic", "Advanced", "AI + Geo-fencing"],
-                        ].map(([feat, b, s, g]) => (
-                            <div className="comp-row" key={feat}>
-                                <div className="comp-feature-label">{feat}</div>
-                                <div className="comp-cell comp-cell-bronze">{b === true ? <span className="check">✓</span> : b === false ? <span className="cross">✕</span> : <span className="check-text">{b}</span>}</div>
-                                <div className="comp-cell comp-cell-popular">{s === true ? <span className="check">✓</span> : s === false ? <span className="cross">✕</span> : <span className="check-text">{s}</span>}</div>
-                                <div className="comp-cell comp-cell-gold">{g === true ? <span className="check">✓</span> : g === false ? <span className="cross">✕</span> : <span className="check-text">{g}</span>}</div>
-                            </div>
-                        ))}
-
-                        {/* Category: Talent & Workflow */}
-                        <div className="comp-category-row"><span>Talent & Workflow</span></div>
-                        {[
-                            ["Recruitment (ATS)", false, true, true],
-                            ["Performance Management", false, true, true],
-                            ["Roster Management", false, true, true],
-                            ["Expense Management", false, true, true],
-                            ["Compensation Management", false, true, true],
-                        ].map(([feat, b, s, g]) => (
-                            <div className="comp-row" key={feat}>
-                                <div className="comp-feature-label">{feat}</div>
-                                <div className="comp-cell comp-cell-bronze">{b === true ? <span className="check">✓</span> : b === false ? <span className="cross">✕</span> : <span className="check-text">{b}</span>}</div>
-                                <div className="comp-cell comp-cell-popular">{s === true ? <span className="check">✓</span> : s === false ? <span className="cross">✕</span> : <span className="check-text">{s}</span>}</div>
-                                <div className="comp-cell comp-cell-gold">{g === true ? <span className="check">✓</span> : g === false ? <span className="cross">✕</span> : <span className="check-text">{g}</span>}</div>
-                            </div>
-                        ))}
-
-                        {/* Category: Finance & Operations */}
-                        <div className="comp-category-row"><span>Finance & Operations</span></div>
-                        {[
-                            ["Payroll", false, "Basic", "Advanced"],
-                            ["HR Help Desk", false, true, true],
-                            ["Analytics", "Basic Reports", "Standard", "Advanced"],
-                        ].map(([feat, b, s, g]) => (
-                            <div className="comp-row" key={feat}>
-                                <div className="comp-feature-label">{feat}</div>
-                                <div className="comp-cell comp-cell-bronze">{b === true ? <span className="check">✓</span> : b === false ? <span className="cross">✕</span> : <span className="check-text">{b}</span>}</div>
-                                <div className="comp-cell comp-cell-popular">{s === true ? <span className="check">✓</span> : s === false ? <span className="cross">✕</span> : <span className="check-text">{s}</span>}</div>
-                                <div className="comp-cell comp-cell-gold">{g === true ? <span className="check">✓</span> : g === false ? <span className="cross">✕</span> : <span className="check-text">{g}</span>}</div>
-                            </div>
-                        ))}
-
-                        {/* Category: Security & Intelligence */}
-                        <div className="comp-category-row"><span>Security & Intelligence</span></div>
-                        {[
-                            ["AI Bot", false, false, true],
-                            ["Security & Compliance", false, "Partial", "Full"],
-                            ["Employee Portal (Web & Mobile)", true, true, true],
-                        ].map(([feat, b, s, g]) => (
-                            <div className="comp-row" key={feat}>
-                                <div className="comp-feature-label">{feat}</div>
-                                <div className="comp-cell comp-cell-bronze">{b === true ? <span className="check">✓</span> : b === false ? <span className="cross">✕</span> : <span className="check-text">{b}</span>}</div>
-                                <div className="comp-cell comp-cell-popular">{s === true ? <span className="check">✓</span> : s === false ? <span className="cross">✕</span> : <span className="check-text">{s}</span>}</div>
-                                <div className="comp-cell comp-cell-gold">{g === true ? <span className="check">✓</span> : g === false ? <span className="cross">✕</span> : <span className="check-text">{g}</span>}</div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <section className="cta-section">
-                <div className="cta-overlay">
-                    <h2>Ready to Transform Your HR?</h2>
-                    <p>Join growing companies using Twite HRMS to simplify operations and scale faster.</p>
-
-                    <div className="cta-btns">
-                        <a href="https://twite.ai/" target="_blank" rel="noopener noreferrer" className="cta-btn">Book a Demo</a>
-                        <a href="https://twite.ai/products/" target="_blank" rel="noopener noreferrer" className="cta-btn secondary-cta">Explore More Twite Products</a>
-                    </div>
-                </div>
-            </section>
-
-
-            {/* FOOTER */}
             <footer className="footer" id="contact">
                 <div className="footer-content">
                     <div className="footer-left-column">
@@ -945,78 +267,10 @@ function Home() {
                     </div>
                 </div>
                 <div className="footer-bottom">
-                    <p>Copyright © 2025 - 2026 Twite AI Technologies | Powered by <span style={{ color: '#0088ff', fontWeight: 600 }}>Twite AI</span></p>
+                    <p>Copyright (c) 2025 - 2026 Twite AI Technologies | Powered by <span style={{ color: '#0088ff', fontWeight: 600 }}>Twite AI</span></p>
                 </div>
             </footer>
-
-            {/* PRICING DETAILS MODAL */}
-            <AnimatePresence>
-                {isModalOpen && selectedPlan && (
-                    <motion.div
-                        key="pricing-modal"
-                        className="modal-backdrop"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        onClick={() => setIsModalOpen(false)}
-                    >
-                        <motion.div
-                            className={`modal-content ${selectedPlan?.title?.toLowerCase()}-modal`}
-                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            transition={{ duration: 0.2 }}
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <div className="modal-header">
-                                <button
-                                    type="button"
-                                    className="modal-close-btn"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        setIsModalOpen(false);
-                                    }}
-                                >
-                                    ✕
-                                </button>
-                                <h2>
-                                    {selectedPlan?.title === "Bronze" && "🥉 "}
-                                    {selectedPlan?.title === "Silver" && "🥈 "}
-                                    {selectedPlan?.title === "Gold" && "🥇 "}
-                                    {selectedPlan?.title} Plan
-                                </h2>
-
-                                <span>
-                                    {selectedPlan?.title === "Bronze" && "(Basic – Starter for All Growing Businesses)"}
-                                    {selectedPlan?.title === "Silver" && "(Standard – Scaling Enterprises & Teams)"}
-                                    {selectedPlan?.title === "Gold" && "(Advanced – Premium AI-Powered Enterprise Solution)"}
-                                </span>
-                            </div>
-
-                            <div className="modal-body">
-                                <p className="modal-goal">
-                                    👉 <strong>Goal:</strong> {selectedPlan?.goal}
-                                </p>
-
-                                {selectedPlan?.content?.map((section, i) => (
-                                    <div key={i} className="modal-feature-group">
-                                        <h4>{section.title}</h4>
-                                        <ul>
-                                            {section.items.map((item, j) => (
-                                                <li key={j}>{item}</li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="modal-footer">
-                                <a href="https://twite.ai/" target="_blank" rel="noopener noreferrer" className="btn-primary modal-get-started-btn" style={{ textDecoration: 'none', display: 'flex', justifyContent: 'center' }}>Get Started</a>
-                            </div>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </div >
+        </div>
     );
 }
 
