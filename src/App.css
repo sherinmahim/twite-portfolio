@@ -4362,9 +4362,13 @@ body {
   }
 
   .portfolio-stats,
-  .portfolio-product-grid,
-  .industry-grid {
+  .portfolio-product-grid {
     grid-template-columns: 1fr;
+  }
+
+  .industry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
   }
 
   .portfolio-stat,
