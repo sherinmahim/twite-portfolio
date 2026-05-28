@@ -25,16 +25,16 @@ const products = [
 ];
 
 const industries = [
-    ['bed', 'Hospitality'],
-    ['cap', 'Education'],
-    ['briefcase', 'Corporate'],
-    ['person', 'Staffing'],
-    ['building', 'Real Estate'],
-    ['cart', 'Retail'],
-    ['heart', 'Healthcare'],
-    ['server', 'Enterprise IT'],
-    ['truck', 'Logistics'],
-    ['network', 'Manufacturing'],
+    ['/image1.png', 'Hospitality', 'Smart solutions for hotels, resorts and guest services.'],
+    ['/image2.png', 'Education', 'Secure, intelligent systems for learning institutions.'],
+    ['/image3.png', 'Corporate', 'Tools to streamline operations and workplace productivity.'],
+    ['/image4.png', 'Staffing', 'Connect the right talent with the right opportunities.'],
+    ['/image5.png', 'Real Estate', 'Manage properties, communities and leasing workflows.'],
+    ['/image6.png', 'Retail', 'Deliver seamless shopping and billing experiences.'],
+    ['/image7.png', 'Healthcare', 'Support patient care with secure digital systems.'],
+    ['/image8.png', 'Enterprise IT', 'Reliable IT solutions for modern enterprises.'],
+    ['/image9.png', 'Logistics', 'Optimize supply chains and delivery operations.'],
+    ['/image10.png', 'Manufacturing', 'Improve efficiency and quality with automation.'],
 ];
 
 const orbitItems = [
@@ -189,10 +189,11 @@ function Home() {
                 <section className="portfolio-industries">
                     <div className="industry-title">SOLUTIONS ACROSS INDUSTRIES</div>
                     <div className="industry-grid">
-                        {industries.map(([icon, label]) => (
+                        {industries.map(([image, label, description]) => (
                             <div className="industry-item" key={label}>
-                                <Icon name={icon} />
-                                <span>{label}</span>
+                                <img src={image} alt="" />
+                                <h3>{label}</h3>
+                                <p>{description}</p>
                             </div>
                         ))}
                     </div>
@@ -225,7 +226,7 @@ function Home() {
                         <h2>Your Complete Partner in <span>Digital Transformation</span></h2>
                         <p>From staffing to software, automation to AI - Twite builds scalable solutions that empower modern businesses.</p>
                     </div>
-                    <a href="#contact">Contact Us <span>-&gt;</span></a>
+                    <a href="#contact">Call Us <span>-&gt;</span></a>
                 </section>
             </main>
 

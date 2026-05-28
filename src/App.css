@@ -3474,8 +3474,18 @@ body {
 }
 
 .portfolio-page {
-  background: #ffffff;
-  color: #070d3d;
+  --electric-ink: #05071f;
+  --electric-blue: #164bff;
+  --electric-cyan: #00d5ff;
+  --electric-violet: #7b2cff;
+  --electric-magenta: #ff2bd6;
+  --electric-lime: #9dff2e;
+  --electric-line: rgba(0, 213, 255, 0.36);
+  background:
+    radial-gradient(circle at 78% 8%, rgba(0, 213, 255, 0.18), transparent 28%),
+    radial-gradient(circle at 16% 18%, rgba(123, 44, 255, 0.12), transparent 30%),
+    linear-gradient(180deg, #ffffff 0%, #f7fcff 46%, #ffffff 100%);
+  color: var(--electric-ink);
 }
 
 .portfolio-page .navbar {
@@ -3502,7 +3512,7 @@ body {
   width: 100%;
   max-width: none;
   margin: 0 auto;
-  padding: 100px clamp(14px, 1.6vw, 32px) 0;
+  padding: 72px clamp(14px, 1.6vw, 32px) 0;
 }
 
 .portfolio-hero {
@@ -3511,7 +3521,7 @@ body {
   grid-template-columns: minmax(520px, 0.95fr) minmax(640px, 1.05fr);
   align-items: center;
   gap: clamp(28px, 3vw, 70px);
-  padding: clamp(34px, 4vw, 64px) 0 28px;
+  padding: 0 0 28px;
   position: relative;
   overflow: hidden;
 }
@@ -3520,7 +3530,9 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(115deg, transparent 0 64px, rgba(74, 85, 255, 0.018) 64px 65px);
+  background:
+    repeating-linear-gradient(115deg, transparent 0 64px, rgba(0, 213, 255, 0.035) 64px 65px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.48));
   pointer-events: none;
 }
 
@@ -3535,8 +3547,9 @@ body {
 .industry-title {
   display: inline-flex;
   align-items: center;
-  color: #343cff;
-  background: #eef0ff;
+  color: var(--electric-blue);
+  background: linear-gradient(135deg, rgba(0, 213, 255, 0.13), rgba(123, 44, 255, 0.11));
+  box-shadow: inset 0 0 0 1px rgba(0, 213, 255, 0.2);
   border-radius: 999px;
   padding: 5px 12px;
   font-size: 12px;
@@ -3548,20 +3561,22 @@ body {
   margin: 18px 0 18px;
   font-size: clamp(54px, 4.9vw, 86px);
   line-height: 1.05;
-  color: #070d3d;
+  color: var(--electric-ink);
   font-weight: 900;
   letter-spacing: 0;
 }
 
 .portfolio-hero h1 span {
   display: block;
-  color: #4444ff;
-  text-shadow: 0 10px 22px rgba(68, 68, 255, 0.14);
+  color: var(--electric-blue);
+  text-shadow:
+    0 10px 24px rgba(22, 75, 255, 0.2),
+    0 0 22px rgba(0, 213, 255, 0.16);
 }
 
 .portfolio-hero p {
   max-width: 580px;
-  color: #1d2a5f;
+  color: #111b53;
   font-size: clamp(18px, 1.25vw, 22px);
   line-height: 1.7;
 }
@@ -3593,8 +3608,10 @@ body {
 .portfolio-digital a {
   padding: 0 28px;
   color: #ffffff;
-  background: linear-gradient(135deg, #554cff, #2629ee);
-  box-shadow: 0 12px 25px rgba(53, 59, 255, 0.24);
+  background: linear-gradient(135deg, var(--electric-cyan), var(--electric-blue) 48%, var(--electric-violet));
+  box-shadow:
+    0 12px 28px rgba(22, 75, 255, 0.3),
+    0 0 24px rgba(0, 213, 255, 0.26);
 }
 
 .portfolio-secondary {
@@ -3629,26 +3646,26 @@ body {
   width: var(--orbit-size);
   height: var(--orbit-size);
   background: transparent;
-  border: 1px solid rgba(176, 203, 244, 0.42);
+  border: 1px solid var(--electric-line);
 }
 
 .orbit-ring-two {
   width: calc(var(--orbit-size) * 0.74);
   height: calc(var(--orbit-size) * 0.74);
-  border: 1px dashed rgba(96, 168, 244, 0.36);
+  border: 1px dashed rgba(123, 44, 255, 0.36);
 }
 
 .orbit-ring-three {
   width: calc(var(--orbit-size) * 0.49);
   height: calc(var(--orbit-size) * 0.49);
-  border: 1px solid rgba(187, 209, 246, 0.62);
+  border: 1px solid rgba(0, 213, 255, 0.32);
   background: transparent;
 }
 
 .orbit-path {
   width: calc(var(--orbit-size) * 0.61);
   height: calc(var(--orbit-size) * 0.61);
-  border: 1px dashed #8bc6ff;
+  border: 1px dashed rgba(0, 213, 255, 0.58);
 }
 
 .orbit-center {
@@ -3662,7 +3679,8 @@ body {
   background: #ffffff;
   box-shadow:
     0 0 0 10px rgba(255, 255, 255, 0.86),
-    0 18px 45px rgba(49, 91, 225, 0.16);
+    0 18px 45px rgba(22, 75, 255, 0.16),
+    0 0 44px rgba(0, 213, 255, 0.2);
   z-index: 3;
   overflow: hidden;
 }
@@ -3720,15 +3738,15 @@ body {
 
 .orbit-rightTop span,
 .orbit-leftTop span {
-  color: #b526ff;
+  color: var(--electric-magenta);
 }
 
 .orbit-rightBottom span {
-  color: #ff7a1a;
+  color: #ff6a00;
 }
 
 .orbit-leftBottom span {
-  color: #286cff;
+  color: var(--electric-blue);
 }
 
 .orbit-top {
@@ -3762,8 +3780,8 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #66b4ff;
-  box-shadow: 0 0 0 5px rgba(102, 180, 255, 0.1);
+  background: var(--electric-cyan);
+  box-shadow: 0 0 0 5px rgba(0, 213, 255, 0.13), 0 0 18px rgba(0, 213, 255, 0.55);
   z-index: 2;
 }
 
@@ -3882,7 +3900,7 @@ body {
 }
 
 .portfolio-section-title b {
-  color: #343cff;
+  color: var(--electric-blue);
 }
 
 .portfolio-section-title h2::after {
@@ -3892,7 +3910,7 @@ body {
   height: 3px;
   margin: 11px auto 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #8739ff, #23c5ff);
+  background: linear-gradient(90deg, var(--electric-magenta), var(--electric-cyan), var(--electric-lime));
 }
 
 .portfolio-product-grid {
@@ -3909,10 +3927,10 @@ body {
   gap: 10px;
   align-items: center;
   padding: 18px 16px 18px 14px;
-  border: 1px solid #dbe4f4;
+  border: 1px solid rgba(0, 213, 255, 0.22);
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 14px 35px rgba(21, 36, 88, 0.06);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(242, 252, 255, 0.9));
+  box-shadow: 0 14px 35px rgba(0, 111, 255, 0.08);
   color: inherit;
   cursor: pointer;
   text-decoration: none;
@@ -3926,20 +3944,20 @@ body {
   inset: -1px;
   opacity: 0;
   background:
-    radial-gradient(circle at 18% 30%, rgba(84, 76, 255, 0.22), transparent 34%),
-    linear-gradient(135deg, rgba(84, 76, 255, 0.12), rgba(35, 197, 255, 0.1));
+    radial-gradient(circle at 18% 30%, rgba(0, 213, 255, 0.26), transparent 34%),
+    linear-gradient(135deg, rgba(123, 44, 255, 0.12), rgba(157, 255, 46, 0.1));
   transition: opacity 0.25s ease;
   pointer-events: none;
 }
 
 .portfolio-product-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(84, 76, 255, 0.5);
+  border-color: rgba(0, 213, 255, 0.72);
   background: rgba(255, 255, 255, 0.96);
   box-shadow:
-    0 0 0 1px rgba(84, 76, 255, 0.16),
-    0 18px 42px rgba(44, 52, 191, 0.16),
-    0 0 34px rgba(84, 76, 255, 0.2);
+    0 0 0 1px rgba(0, 213, 255, 0.22),
+    0 18px 42px rgba(22, 75, 255, 0.16),
+    0 0 34px rgba(0, 213, 255, 0.24);
 }
 
 .portfolio-product-card:hover::before {
@@ -3990,38 +4008,38 @@ body {
 }
 
 .product-violet {
-  color: #6731e8;
-  background: #eee7ff;
+  color: var(--electric-violet);
+  background: rgba(123, 44, 255, 0.14);
 }
 
 .product-green {
-  color: #21a84f;
-  background: #e4f8e9;
+  color: #20c96f;
+  background: rgba(157, 255, 46, 0.17);
 }
 
 .product-teal {
-  color: #0aa79a;
-  background: #def6ef;
+  color: #00bda8;
+  background: rgba(0, 213, 255, 0.15);
 }
 
 .product-orange {
-  color: #ff7418;
-  background: #ffeadc;
+  color: #ff6a00;
+  background: rgba(255, 106, 0, 0.14);
 }
 
 .product-blue {
-  color: #3058ff;
-  background: #e8eeff;
+  color: var(--electric-blue);
+  background: rgba(0, 213, 255, 0.15);
 }
 
 .product-pink {
-  color: #e83b98;
-  background: #ffe3f0;
+  color: var(--electric-magenta);
+  background: rgba(255, 43, 214, 0.13);
 }
 
 .product-sky {
-  color: #2795f6;
-  background: #e5f4ff;
+  color: var(--electric-cyan);
+  background: rgba(22, 75, 255, 0.12);
 }
 
 .portfolio-product-card h3 {
@@ -4049,14 +4067,14 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #2739ff;
+  color: var(--electric-blue);
   font-size: 12px;
   font-weight: 900;
   text-decoration: none;
 }
 
 .portfolio-industries {
-  padding: 16px 0 20px;
+  padding: 16px 0 24px;
   border-bottom: 1px solid #e8edf7;
 }
 
@@ -4073,65 +4091,64 @@ body {
 .industry-grid {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 0;
+  gap: 14px;
   border-top: 0;
 }
 
 .industry-item {
-  min-height: 72px;
+  min-height: 255px;
   display: grid;
-  place-items: center;
-  align-content: center;
+  grid-template-rows: 118px auto 1fr;
   gap: 10px;
-  color: #2530df;
-  border-right: 0;
+  align-content: start;
+  padding: 0 12px 18px;
+  color: #07103f;
+  border: 1px solid #dbe4f4;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 14px 35px rgba(21, 36, 88, 0.07);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: industry-float 4.8s ease-in-out infinite;
 }
 
-.industry-item:last-child {
-  border-right: 0;
-}
-
-.industry-item svg {
-  width: 54px;
-  height: 54px;
-  padding: 13px;
-  border-radius: 50%;
-  color: #5a35ff;
-  background:
-    linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #635bff, #23c5ff, #b526ff) border-box;
-  border: 1.5px solid transparent;
-  box-shadow: 0 10px 24px rgba(74, 85, 255, 0.14);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
-  animation: industry-float 4.6s ease-in-out infinite;
-}
-
-.industry-item:nth-child(2n) svg {
-  color: #7c2cff;
-  background:
-    linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #8b2cff, #4f7cff, #23c5ff) border-box;
+.industry-item:nth-child(2n) {
   animation-delay: -1.4s;
 }
 
-.industry-item:nth-child(3n) svg {
-  color: #0aa79a;
-  background:
-    linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #20d3b0, #286cff, #8b2cff) border-box;
+.industry-item:nth-child(3n) {
   animation-delay: -2.6s;
 }
 
-.industry-item:hover svg {
-  transform: translateY(-4px) scale(1.06);
-  box-shadow: 0 14px 32px rgba(74, 85, 255, 0.24);
+.industry-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(84, 76, 255, 0.38);
+  box-shadow: 0 18px 42px rgba(44, 52, 191, 0.14);
 }
 
-.industry-item span {
+.industry-item img {
+  width: calc(100% + 24px);
+  height: 118px;
+  margin-inline: -12px;
+  object-fit: cover;
+  display: block;
+}
+
+.industry-item h3 {
+  margin: 6px 0 0;
   color: #07103f;
-  font-size: 11px;
-  font-weight: 800;
-  text-align: center;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.industry-item p {
+  margin: 0;
+  color: #425071;
+  font-size: 10px;
+  line-height: 1.55;
+  font-weight: 600;
 }
 
 @keyframes industry-float {
@@ -4385,8 +4402,7 @@ body {
     row-gap: 18px;
   }
 
-  .portfolio-stat,
-  .industry-item {
+  .portfolio-stat {
     border-right: 0;
   }
 
