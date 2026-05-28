@@ -166,7 +166,11 @@ function Home() {
                         <div className="orbit-ring orbit-ring-three"></div>
                         <div className="orbit-path"></div>
                         <div className="orbit-center">
-                            <img src="/twite_logo.png" alt="Twite AI Technologies" />
+                            <img src="/twite_logo1.png" alt="" />
+                            <div>
+                                <strong>twite</strong>
+                                <small>AI TECHNOLOGIES</small>
+                            </div>
                         </div>
                         {orbitItems.map(([title, subtitle, icon, position]) => (
                             <div className={`orbit-node orbit-${position}`} key={position}>

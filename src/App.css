@@ -3474,9 +3474,7 @@ body {
 }
 
 .portfolio-page {
-  background:
-    radial-gradient(circle at 72% 12%, rgba(75, 78, 255, 0.08), transparent 32%),
-    linear-gradient(180deg, #ffffff 0%, #f7fbff 44%, #ffffff 100%);
+  background: #ffffff;
   color: #070d3d;
 }
 
@@ -3522,9 +3520,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(246, 250, 255, 0.78), rgba(255, 255, 255, 0.28)),
-    repeating-linear-gradient(115deg, transparent 0 64px, rgba(74, 85, 255, 0.025) 64px 65px);
+  background: repeating-linear-gradient(115deg, transparent 0 64px, rgba(74, 85, 255, 0.018) 64px 65px);
   pointer-events: none;
 }
 
@@ -3632,8 +3628,8 @@ body {
 .orbit-ring-one {
   width: var(--orbit-size);
   height: var(--orbit-size);
-  background: radial-gradient(circle, rgba(216, 229, 252, 0.48), rgba(255, 255, 255, 0.18) 50%, transparent 70%);
-  border: 1px solid rgba(176, 203, 244, 0.34);
+  background: transparent;
+  border: 1px solid rgba(176, 203, 244, 0.42);
 }
 
 .orbit-ring-two {
@@ -3645,8 +3641,8 @@ body {
 .orbit-ring-three {
   width: calc(var(--orbit-size) * 0.49);
   height: calc(var(--orbit-size) * 0.49);
-  border: 1px solid rgba(187, 209, 246, 0.55);
-  background: radial-gradient(circle, rgba(87, 143, 246, 0.13), transparent 66%);
+  border: 1px solid rgba(187, 209, 246, 0.62);
+  background: transparent;
 }
 
 .orbit-path {
@@ -3659,23 +3655,41 @@ body {
   width: calc(var(--orbit-size) * 0.29);
   height: calc(var(--orbit-size) * 0.29);
   border-radius: 50%;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   background: #ffffff;
   box-shadow:
     0 0 0 10px rgba(255, 255, 255, 0.86),
-    0 18px 45px rgba(49, 91, 225, 0.2);
+    0 18px 45px rgba(49, 91, 225, 0.16);
   z-index: 3;
   overflow: hidden;
 }
 
 .orbit-center img {
-  width: 74%;
-  max-width: 74%;
-  padding: 12px;
-  border-radius: 18px;
-  background: #ffffff;
-  box-sizing: border-box;
+  width: 42px;
+  max-width: 28%;
+}
+
+.orbit-center div {
+  display: grid;
+  line-height: 1;
+}
+
+.orbit-center strong {
+  color: #07103f;
+  font-size: clamp(20px, 1.9vw, 30px);
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.orbit-center small {
+  margin-top: 3px;
+  color: #07103f;
+  font-size: clamp(5px, 0.45vw, 7px);
+  font-weight: 900;
+  letter-spacing: 0.18em;
 }
 
 .orbit-node {
