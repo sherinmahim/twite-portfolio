@@ -2,26 +2,29 @@ import React, { useEffect, useState } from 'react';
 import './App.css';
 
 const products = [
-    ['06', 'Twite Schola', 'Digital platforms for Schools, Colleges & EdTech Businesses.', 'cap', 'blue', '🎓'],
-    ['02', 'Twite HRMS', 'Complete HR, Attendance, Payroll & Workforce Automation Platform.', 'users', 'green', '👥'],
-    ['07', 'Twite ATS', 'End-to-end Recruitment & Applicant Tracking System.', 'person', 'pink', '🧑‍💼'],
-    ['06', 'Twite Attendance', 'AI-based Face Recognition Attendance Ecosystem.', 'scan', 'orange', '📸'],
-    ['05', 'Twite Accounting', 'Accounting, ledgers, invoices, expenses and financial reporting platform.', 'wallet', 'blue', '💼'],
-    ['06', 'Twite Safe Touch', 'Smart safety, touchless access and visitor protection system.', 'fingerprint', 'teal', '🛡️'],
-    ['07', 'Twite Warehouse System', 'Inventory, stock movement and warehouse operations management.', 'warehouse', 'green', '🏭'],
-    ['08', 'Twite Tutor Bot', 'AI learning assistant for tutoring, doubt solving and guided practice.', 'bot', 'blue', '🤖'],
-    ['09', 'Twite Stay', 'Smart platform for hotels, hostels, PGs and rental management.', 'bed', 'violet', '🏨'],
-    ['10', 'Twite Doc', 'Document storage, approvals, sharing and workflow automation.', 'doc', 'sky', '📄'],
-    ['11', 'Twite AI Face Track', 'Face recognition tracking for attendance, security and access insights.', 'scan', 'orange', '👁️'],
-    ['12', 'Twite Q&A Bot', 'Conversational bot for FAQs, knowledge support and instant answers.', 'chat', 'green', '💬'],
-    ['13', 'Twite Retail Billing System', 'POS billing, invoices, inventory and retail counter management.', 'receipt', 'pink', '🧾'],
-    ['14', 'Twite Assessment Bot', 'AI assessment builder for tests, scoring and candidate evaluation.', 'clipboard', 'blue', '📝'],
-    ['15', 'Twite Task Management', 'Plan, assign, track and complete team tasks from one workspace.', 'checklist', 'violet', '✅'],
-    ['16', 'Twite AI Sales Agent', 'AI sales assistant for lead follow-up, qualification and customer engagement.', 'target', 'orange', '🎯'],
-    ['17', 'Twite Boutique App', 'Boutique billing, catalog, orders and customer management app.', 'store', 'pink', '🛍️'],
-    ['18', 'Twite HR Agent', 'AI HR assistant for policies, employee queries and HR workflows.', 'briefcase', 'teal', '💼'],
-    ['19', 'Twite Pet Selling', 'Pet store sales, listings, customer orders and inventory management.', 'heart', 'green', '🐾'],
-    ['20', 'Twite HR Grievance Bot', 'Confidential grievance intake, routing and resolution tracking bot.', 'shield', 'violet', '⚖️'],
+    ['06', 'Twite Schola', 'Digital platforms for Schools, Colleges & EdTech Businesses.', 'cap', 'blue', '/icons/schola.png'],
+    ['02', 'Twite HRMS', 'Complete HR, Attendance, Payroll & Workforce Automation Platform.', 'users', 'green', '/icons/hrms.png'],
+    ['07', 'Twite ATS', 'End-to-end Recruitment & Applicant Tracking System.', 'person', 'pink', '/icons/ats.png'],
+    ['06', 'Twite AI Attendance', 'AI-based Face Recognition Attendance Ecosystem.', 'scan', 'orange', '/icons/attendance.png'],
+    ['05', 'Twite Accounting', 'Accounting, ledgers, invoices, expenses and financial reporting platform.', 'wallet', 'blue', '/icons/accounting.png'],
+
+    ['11', 'Twite AI Face Track', 'Face recognition tracking for attendance, security and access insights.', 'scan', 'orange', '/icons/face-track.png'],
+    ['12', 'Twite Q&A Bot', 'Conversational bot for FAQs, knowledge support and instant answers.', 'chat', 'green', '/icons/qa-bot.png'],
+    ['18', 'Twite HR Agent', 'AI HR assistant for policies, employee queries and HR workflows.', 'briefcase', 'teal', '/icons/hr-agent.png'],
+    ['16', 'Twite AI Sales Agent', 'AI sales assistant for lead follow-up, qualification and customer engagement.', 'target', 'orange', '/icons/sales-agent.png'],
+    ['09', 'Twite Stay', 'Smart platform for hotels, hostels, PGs and rental management.', 'bed', 'violet', '/icons/stay.png'],
+
+    ['06', 'Twite Safe Touch', 'Smart safety, touchless access and visitor protection system.', 'fingerprint', 'teal', '/icons/safe-touch.png'],
+    ['07', 'Twite Warehouse System', 'Inventory, stock movement and warehouse operations management.', 'warehouse', 'green', '/icons/warehouse.png'],
+    ['08', 'Twite AI Tutor Bot', 'AI learning assistant for tutoring, doubt solving and guided practice.', 'bot', 'blue', '/icons/tutor-bot.png'],
+    ['10', 'Twite Doc', 'Secure all-in-one clinic and hospital management system.', 'doc', 'sky', '/icons/doc.png'],
+    ['13', 'Twite Retail Billing System', 'POS billing, invoices, inventory and retail counter management.', 'receipt', 'pink', '/icons/retail-billing.png'],
+
+    ['14', 'Twite Assessment Bot', 'AI assessment builder for tests, scoring and candidate evaluation.', 'clipboard', 'blue', '/icons/assessment-bot.png'],
+    ['15', 'Twite Task Management', 'Plan, assign, track and complete team tasks from one workspace.', 'checklist', 'violet', '/icons/task-management.png'],
+    ['17', 'Twite Boutique App', 'Boutique billing, catalog, orders and customer management app.', 'store', 'pink', '/icons/boutique-app.png'],
+    ['19', 'Twite Pet Selling', 'Pet store sales, listings, customer orders and inventory management.', 'heart', 'green', '/icons/pet-selling.png'],
+    ['20', 'Twite HR Grievance Bot', 'Confidential grievance intake, routing and resolution tracking bot.', 'shield', 'violet', '/icons/hr-grievance-bot.png'],
 ];
 
 const industries = [
@@ -51,6 +54,18 @@ const productLinks = {
     'Twite ATS': 'https://atssales.twite.ai/',
     'Twite Attendance': 'https://atsales.twite.ai/',
     'Twite Accounting': 'https://accsales.twite.ai/',
+    'Twite Tutor Bot': 'https://twite.ai/products/#slaitutor',
+    'Twite Assessment Bot': 'https://twite.ai/products/#aiassessment',
+    'Twite Q&A Bot': 'https://twite.ai/products/#aiqa',
+    'Twite HR Agent': 'https://twite.ai/products/#aihr',
+    'Twite Task Management': 'https://twite.ai/products/#task',
+    'Twite Retail Billing System': 'https://twite.ai/products/#retail',
+    'Twite Boutique App': 'https://twite.ai/products/#botique',
+    'Twite Pet Selling': 'https://twite.ai/products/#pet',
+    'Twite AI Sales Agent': 'https://twite.ai/products/',
+    'Twite HR Grievance Bot': 'https://twite.ai/products/',
+    'Twite Doc': 'https://twite.ai/products/',
+    'Twite AI Face Track': 'https://twite.ai/products/',
 };
 
 function getProductLink(title) {
@@ -168,7 +183,7 @@ function Home() {
                         <div className="orbit-center">
                             <img src="/twite_logo1.png" alt="" />
                             <div>
-                                <strong>twite</strong>
+                                <strong>Twite</strong>
                                 <small>AI TECHNOLOGIES</small>
                             </div>
                         </div>
@@ -206,10 +221,10 @@ function Home() {
                     </div>
 
                     <div className="portfolio-product-grid">
-                        {products.map(([number, title, description, icon, tone, emoji]) => (
+                        {products.map(([number, title, description, icon, tone, iconImage]) => (
                             <a className="portfolio-product-card" href={getProductLink(title)} key={`${number}-${title}`}>
                                 <div className={`product-icon product-${tone}`}>
-                                    <span className="product-emoji" aria-hidden="true">{emoji}</span>
+                                    <img src={iconImage} alt={title} className="product-custom-icon" />
                                 </div>
                                 <div>
                                     <h3>{title}</h3>
