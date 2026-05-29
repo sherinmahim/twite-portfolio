@@ -65,7 +65,7 @@ const productLinks = {
     'Twite AI Sales Agent': 'https://twite.ai/products/',
     'Twite HR Grievance Bot': 'https://twite.ai/products/',
     'Twite Doc': 'https://twite.ai/products/',
-    'Twite AI Face Track': 'https://twite.ai/products/',
+    'Twite AI Face Track': 'https://ftsales.twite.ai/',
     'Twite Safe Touch': 'https://twite.ai/products/',
     'Twite Warehouse System': 'https://twite.ai/products/',
     'Twite Stay': 'https://twite.ai/products/',
@@ -157,9 +157,9 @@ function Home() {
                 </div>
 
                 <div className="nav-links">
-                    <a href="#products">Products</a>
                     <a href="#contact">Contact Us</a>
                 </div>
+                <a href="#products" className="portfolio-primary nav-cta">Explore All Products <span>-&gt;</span></a>
             </nav>
 
             <main className="portfolio-shell">
@@ -173,9 +173,6 @@ function Home() {
                         <p>
                             20+ AI-powered products. A premium portfolio experience where businesses discover Twite’s complete ecosystem of AI products, enterprise platforms, HR solutions, hospitality systems, automation tools and digital transformation services — all in one place.
                         </p>
-                        <div className="portfolio-actions">
-                            <a className="portfolio-primary" href="#products">Explore All Products <span>-&gt;</span></a>
-                        </div>
                     </div>
 
                     <div className="portfolio-orbit" aria-label="Twite product ecosystem">
@@ -244,7 +241,6 @@ function Home() {
                         <h2>Your Complete Partner in <span>Digital Transformation</span></h2>
                         <p>From staffing to software, automation to AI - Twite builds scalable solutions that empower modern businesses.</p>
                     </div>
-                    <a href="#contact">Call Us <span>-&gt;</span></a>
                 </section>
             </main>
 
