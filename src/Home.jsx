@@ -52,9 +52,9 @@ const productLinks = {
     'Twite HRMS': 'https://hrmssales.twite.ai/',
     'Twite Schola': 'https://erpsales.twite.ai/',
     'Twite ATS': 'https://atssales.twite.ai/',
-    'Twite Attendance': 'https://atsales.twite.ai/',
+    'Twite AI Attendance': 'https://atsales.twite.ai/',
     'Twite Accounting': 'https://accsales.twite.ai/',
-    'Twite Tutor Bot': 'https://twite.ai/products/#slaitutor',
+    'Twite AI Tutor Bot': 'https://twite.ai/products/#slaitutor',
     'Twite Assessment Bot': 'https://twite.ai/products/#aiassessment',
     'Twite Q&A Bot': 'https://twite.ai/products/#aiqa',
     'Twite HR Agent': 'https://twite.ai/products/#aihr',
@@ -66,6 +66,9 @@ const productLinks = {
     'Twite HR Grievance Bot': 'https://twite.ai/products/',
     'Twite Doc': 'https://twite.ai/products/',
     'Twite AI Face Track': 'https://twite.ai/products/',
+    'Twite Safe Touch': 'https://twite.ai/products/',
+    'Twite Warehouse System': 'https://twite.ai/products/',
+    'Twite Stay': 'https://twite.ai/products/',
 };
 
 function getProductLink(title) {
