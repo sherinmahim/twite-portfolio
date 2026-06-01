@@ -43,7 +43,7 @@ const industries = [
 const orbitItems = [
     ['AI-Powered', 'Intelligence', 'chip', 'top'],
     ['Scalable', 'Solutions', 'settings', 'rightTop'],
-    ['Customer', 'Focused', 'pin', 'rightBottom'],
+    ['Customer', 'Focused', 'person', 'rightBottom'],
     ['Secure &', 'Reliable', 'shield', 'leftBottom'],
     ['Unified', 'Ecosystem', 'nodes', 'leftTop'],
 ];
