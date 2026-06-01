@@ -157,6 +157,7 @@ function Home() {
                 </div>
 
                 <div className="nav-links">
+                    <a href="https://twite.ai/">About Us</a>
                     <a href="#contact">Contact Us</a>
                 </div>
                 <a href="#products" className="portfolio-primary nav-cta">Explore All Products <span>-&gt;</span></a>
