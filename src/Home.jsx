@@ -40,13 +40,6 @@ const industries = [
     ['/image10.png', 'Manufacturing', 'Improve efficiency and quality with automation.'],
 ];
 
-const orbitItems = [
-    ['AI-Powered', 'Intelligence', 'chip', 'top'],
-    ['Scalable', 'Solutions', 'settings', 'rightTop'],
-    ['Customer', 'Focused', 'person', 'rightBottom'],
-    ['Secure &', 'Reliable', 'shield', 'leftBottom'],
-    ['Unified', 'Ecosystem', 'nodes', 'leftTop'],
-];
 
 const productLinks = {
     'Twite HRMS': 'https://hrmssales.twite.ai/',
@@ -164,7 +157,7 @@ function Home() {
             </nav>
 
             <main className="portfolio-shell">
-                <section className="portfolio-hero" id="features">
+                <section className="portfolio-hero" id="features" style={{ paddingTop: '120px' }}>
                     <div className="portfolio-hero-copy">
                         <div className="portfolio-kicker">TWITE PRODUCT PORTFOLIO</div>
                         <h1>
@@ -176,29 +169,8 @@ function Home() {
                         </p>
                     </div>
 
-                    <div className="portfolio-orbit" aria-label="Twite product ecosystem">
-                        <div className="orbit-ring orbit-ring-one"></div>
-                        <div className="orbit-ring orbit-ring-two"></div>
-                        <div className="orbit-ring orbit-ring-three"></div>
-                        <div className="orbit-path"></div>
-                        <div className="orbit-center">
-                            <img src="/twite_logo1.png" alt="" />
-                            <div>
-                                <strong>Twite</strong>
-                                <small>AI TECHNOLOGIES</small>
-                            </div>
-                        </div>
-                        {orbitItems.map(([title, subtitle, icon, position]) => (
-                            <div className={`orbit-node orbit-${position}`} key={position}>
-                                <span><Icon name={icon} /></span>
-                                <strong>{title}</strong>
-                                <small>{subtitle}</small>
-                            </div>
-                        ))}
-                        <i className="orbit-dot dot-one"></i>
-                        <i className="orbit-dot dot-two"></i>
-                        <i className="orbit-dot dot-three"></i>
-                        <i className="orbit-dot dot-four"></i>
+                    <div className="portfolio-image-container" style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%', padding: '2rem' }}>
+                        <img src="/image.png" alt="Twite Product Ecosystem" style={{ maxWidth: '100%', height: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }} />
                     </div>
                 </section>
 
