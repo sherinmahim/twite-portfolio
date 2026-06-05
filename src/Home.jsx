@@ -61,7 +61,7 @@ const productLinks = {
     'Twite AI Face Track': 'https://ftsales.twite.ai/',
     'Twite Safe Touch': 'https://twite.ai/products/',
     'Twite Warehouse System': 'https://twite.ai/products/',
-    'Twite Stay': 'https://twite.ai/products/',
+    'Twite Stay': 'https://hmssales.twite.ai/',
 };
 
 function getProductLink(title) {
