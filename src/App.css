@@ -4150,6 +4150,7 @@ body {
 .portfolio-industries {
   padding: 16px 0 24px;
   border-bottom: 1px solid rgba(27, 94, 63, 0.12);
+  margin-top: -60px;
 }
 
 .industry-title {

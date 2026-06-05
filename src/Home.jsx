@@ -157,7 +157,7 @@ function Home() {
             </nav>
 
             <main className="portfolio-shell">
-                <section className="portfolio-hero" id="features" style={{ paddingTop: '120px' }}>
+                <section className="portfolio-hero" id="features" style={{ paddingTop: '40px' }}>
                     <div className="portfolio-hero-copy">
                         <div className="portfolio-kicker">TWITE PRODUCT PORTFOLIO</div>
                         <h1>
@@ -169,7 +169,7 @@ function Home() {
                         </p>
                     </div>
 
-                    <div className="portfolio-image-container" style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%', padding: '2rem' }}>
+                    <div className="portfolio-image-container" style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%', padding: '2rem', transform: 'translateY(-70px)' }}>
                         <img src="/image.png" alt="Twite Product Ecosystem" style={{ maxWidth: '100%', height: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }} />
                     </div>
                 </section>
