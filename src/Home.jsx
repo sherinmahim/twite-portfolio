@@ -57,7 +57,7 @@ const productLinks = {
     'Twite Pet Selling': 'https://twite.ai/products/#pet',
     'Twite AI Sales Agent': 'https://twite.ai/products/',
     'Twite HR Grievance Bot': 'https://twite.ai/products/',
-    'Twite Doc': 'https://twite.ai/products/',
+    'Twite Doc': 'https://docsales.twite.ai/',
     'Twite AI Face Track': 'https://ftsales.twite.ai/',
     'Twite Safe Touch': 'https://twite.ai/products/',
     'Twite Warehouse System': 'https://twite.ai/products/',
